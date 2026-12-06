@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Primal</title>
+<meta name="description" content="19.–21. Dezember 2026. Vier bis sechs Überlebende. Eine Insel.">
+<meta name="theme-color" content="#121c19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --night:#121c19;      /* Moosnacht – Grundfläche */
+  --basalt:#1d2724;     /* Basalt – Karten, Flächen */
+  --ash:#9aa49c;        /* Asche – Nebentext */
+  --bone:#ebe5d6;       /* Knochen – Fließtext */
+  --ember:#f08a2c;      /* Glut – einziger Akzent */
+  --amber:#ffc56e;      /* Glutkern – Lichter */
+  --display:"Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
+  --serif:"Spectral", Georgia, serif;
+  --measure:34rem;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);color:var(--bone);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--serif);font-size:clamp(1.05rem,.98rem + .35vw,1.25rem);line-height:1.65;overflow-x:hidden}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- Bildflächen + Platzhalter ---------- */
+.media{position:absolute;inset:0;overflow:hidden;background:var(--basalt)}
+.media .ph{position:absolute;inset:0;width:100%;height:100%}
+.media picture,.media > img{position:absolute;inset:0}
+.media img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s var(--ease)}
+.media.is-loaded img{opacity:1}
+.media.is-loaded .ph{visibility:hidden;transition:visibility 0s 1.6s}
+
+/* Nebel: weiche Schwaden, langsam driftend */
+.fog{position:absolute;inset:-20% -40%;pointer-events:none;mix-blend-mode:screen;opacity:.55}
+.fog::before,.fog::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(40% 18% at 20% 70%, rgba(205,214,205,.22), transparent 70%),
+    radial-gradient(35% 14% at 65% 78%, rgba(205,214,205,.18), transparent 70%),
+    radial-gradient(30% 12% at 90% 62%, rgba(205,214,205,.14), transparent 70%);
+  animation:drift 70s linear infinite alternate}
+.fog::after{transform:translateX(-15%) scaleY(1.3);opacity:.7;animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes drift{from{translate:-8% 0}to{translate:8% 0}}
+
+canvas.embers{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate}
+.hero .layer{position:absolute;inset:-6% 0;will-change:transform}
+.hero .shade{position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(to bottom, rgba(18,28,25,.55) 0%, rgba(18,28,25,0) 28%),
+    linear-gradient(to top, var(--night) 0%, rgba(18,28,25,.85) 18%, rgba(18,28,25,0) 55%)}
+.hero-copy{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(1.25rem,5vw,4.5rem) clamp(2.5rem,9vh,6rem);will-change:transform;z-index:2}
+.title{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.8;margin:0;
+  font-size:clamp(4.6rem,17vw,17rem);letter-spacing:-.01em;
+  background:linear-gradient(to top, var(--ember) 0%, var(--amber) 14%, var(--bone) 42%, var(--bone) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 .06em .18em rgba(0,0,0,.6))}
+.title span{display:block}
+.title span + span{padding-left:.42em}
+.hero-date{font-family:var(--display);font-weight:500;font-size:clamp(1.1rem,1rem + 1vw,1.75rem);letter-spacing:.04em;margin:1.1rem 0 0;color:var(--bone)}
+.hero-date b{color:var(--amber);font-weight:700}
+.cue{position:absolute;right:clamp(1.25rem,5vw,4.5rem);bottom:clamp(2.5rem,9vh,6rem);width:1px;height:4.5rem;background:linear-gradient(var(--bone),transparent);opacity:.6}
+.cue::after{content:"";position:absolute;left:-2px;top:0;width:5px;height:5px;border-radius:50%;background:var(--amber);animation:cue 2.8s var(--ease) infinite}
+@keyframes cue{from{transform:translateY(0);opacity:1}to{transform:translateY(4.2rem);opacity:0}}
+
+/* Einstieg: ein einziger orchestrierter Moment */
+.hero .layer .media{animation:settle 3.4s var(--ease) both}
+.title span{animation:rise 2s var(--ease) both}
+.title span:nth-child(1){animation-delay:.5s}
+.title span:nth-child(2){animation-delay:.8s}
+.hero-date{animation:fadein 1.6s 1.6s var(--ease) both}
+@keyframes settle{from{transform:scale(1.12);filter:brightness(.2)}to{transform:scale(1);filter:none}}
+@keyframes rise{from{opacity:0;transform:translateY(.25em);letter-spacing:.08em}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* ---------- Abschnitte ---------- */
+section{position:relative}
+.wrap{width:min(100% - 2.5rem, 72rem);margin-inline:auto}
+h2{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:.005em;
+  font-size:clamp(2.8rem,2rem + 4.5vw,6rem);margin:0 0 1.5rem;color:var(--bone)}
+
+/* Countdown */
+.countdown{padding:clamp(4rem,10vh,7rem) 0 clamp(3rem,8vh,5rem)}
+.clock{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0 clamp(1rem,4vw,3.5rem);margin:0}
+.clock div{display:flex;flex-direction:column}
+.clock dd{order:1;margin:0;font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;
+  font-size:clamp(3.4rem,2rem + 8vw,9.5rem);line-height:.85;color:var(--bone)}
+.clock div:first-child dd{color:var(--amber);text-shadow:0 0 .35em rgba(240,138,44,.35)}
+.clock dt{order:2;margin-top:.6rem;color:var(--ash);font-size:.95rem}
+.when{margin:2rem 0 0;color:var(--ash);max-width:var(--measure)}
+.when strong{color:var(--bone);font-weight:600}
+.status{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.4rem,1.5rem + 5vw,6rem);line-height:.9;margin:0;color:var(--amber)}
+
+/* Einleitung: Sätze tauchen aus dem Nebel auf, scroll-gebunden */
+.intro{padding:clamp(4rem,14vh,10rem) 0}
+.intro p{font-size:clamp(1.45rem,1.05rem + 1.8vw,2.6rem);line-height:1.35;margin:0;max-width:24ch;font-weight:400}
+.intro p + p{margin-top:.2em}
+.intro .s{--o:.12;opacity:var(--o);transition:opacity .25s linear}
+.intro em{font-style:italic;color:var(--amber)}
+
+/* Map-Entscheidung */
+.maps{padding:clamp(4rem,12vh,8rem) 0 clamp(5rem,14vh,9rem);
+  background:radial-gradient(60% 50% at 50% 55%, rgba(240,138,44,.08), transparent 70%)}
+.maps-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1rem 2rem;margin-bottom:clamp(2.5rem,6vh,4rem)}
+.maps-head h2{margin:0}
+.pending{margin:0;color:var(--ash);display:flex;align-items:center;gap:.7rem}
+.pending::before{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--ember);box-shadow:0 0 0 0 rgba(240,138,44,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 .7rem rgba(240,138,44,0)}100%{box-shadow:0 0 0 0 rgba(240,138,44,0)}}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(1rem,3vw,2.5rem)}
+.or{font-family:var(--display);font-weight:500;font-size:clamp(1.4rem,1rem + 1.5vw,2.2rem);color:var(--ash);font-style:normal}
+.map{position:relative;background:var(--basalt);border-radius:3px;overflow:hidden;
+  box-shadow:0 2.5rem 4rem -1rem rgba(0,0,0,.75), 0 0 0 1px rgba(235,229,214,.07);
+  animation:float 9s ease-in-out infinite}
+.map:nth-of-type(1){rotate:-1.6deg}
+.map.right{rotate:1.4deg;animation-delay:-4.5s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.map-img{position:relative;aspect-ratio:4/5}
+.map-img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, var(--basalt) 0%, rgba(29,39,36,0) 45%)}
+.map-body{position:relative;padding:0 clamp(1.25rem,3vw,2rem) clamp(1.5rem,3vw,2rem);margin-top:-4.5rem}
+.map h3{font-family:var(--display);font-weight:900;text-transform:uppercase;font-size:clamp(2.2rem,1.6rem + 2.4vw,3.6rem);line-height:.9;margin:0 0 1rem}
+.map p{margin:0 0 1.25rem;color:var(--bone);max-width:30ch;font-size:1rem;line-height:1.6}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.25rem;margin:0;font-size:.95rem;align-items:center}
+.stats dt{color:var(--ash)}
+.stats dd{margin:0;display:flex;align-items:center;gap:.6rem}
+.marks{display:inline-flex;gap:4px}
+.marks i{width:1.1rem;height:.32rem;background:rgba(235,229,214,.16);border-radius:1px}
+.marks i.on{background:var(--ember)}
+
+/* Regelwerk */
+.rules{padding:clamp(4rem,12vh,8rem) 0;border-top:1px solid rgba(235,229,214,.08)}
+.rules-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(2rem,6vw,6rem);align-items:start}
+.rules h2{font-size:clamp(2.6rem,1.8rem + 3.6vw,5rem);overflow-wrap:anywhere}
+.rules .lede{color:var(--ash);max-width:var(--measure);margin:0}
+.paragraphs{list-style:none;margin:0;padding:0}
+.paragraphs li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(235,229,214,.1)}
+.paragraphs li:first-child{border-top:1px solid rgba(235,229,214,.1)}
+.paragraphs .n{font-family:var(--display);font-weight:700;font-size:1.5rem;color:var(--ember);line-height:1.2}
+.paragraphs h3{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.1;margin:0 0 .3rem;letter-spacing:.01em}
+.paragraphs p{margin:0;color:var(--ash);font-style:italic}
+.points{width:100%;border-collapse:collapse;margin-top:2.5rem;font-size:1rem}
+.points caption{text-align:left;font-family:var(--display);font-weight:700;font-size:1.6rem;margin-bottom:.75rem;color:var(--bone)}
+.points th,.points td{text-align:left;padding:.7rem 0;border-bottom:1px dashed rgba(235,229,214,.14);font-weight:400}
+.points th{color:var(--ash);font-size:.9rem}
+.points td:last-child,.points th:last-child{text-align:right;font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}
+.points td{color:rgba(235,229,214,.45);font-style:italic}
+.points td:last-child{font-style:normal}
+
+/* Finale */
+.finale{position:relative;height:100svh;min-height:600px;overflow:hidden;isolation:isolate}
+.finale .stage{position:absolute;inset:0}
+.finale .media img,.finale .media .ph{transform:scale(1.18);transform-origin:60% 45%}
+.finale .shade{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to bottom, var(--night) 0%, rgba(18,28,25,0) 26%),
+             linear-gradient(to top, rgba(18,28,25,.95) 0%, rgba(18,28,25,0) 50%)}
+.flash{position:absolute;inset:0;background:radial-gradient(circle at 60% 45%, #fff6e0 0%, var(--amber) 35%, rgba(240,138,44,0) 75%);opacity:0;pointer-events:none;mix-blend-mode:screen}
+.finale-copy{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(1.25rem,5vw,4.5rem) clamp(3rem,10vh,6rem)}
+.ask{font-family:var(--display);font-weight:900;text-transform:uppercase;line-height:.82;margin:0;
+  font-size:clamp(4rem,13vw,13rem);color:var(--bone);opacity:0;transform:translateY(.15em)}
+.answer{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;opacity:0}
+.btn{font:inherit;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.02em;
+  color:var(--night);background:var(--amber);border:0;border-radius:2px;padding:.85rem 1.6rem;cursor:pointer;
+  box-shadow:0 0 2.5rem rgba(240,138,44,.35);transition:transform .2s var(--ease), background .2s}
+.btn:hover{background:#ffd48e}
+.btn:active{transform:scale(.97)}
+.reply{margin:0;color:var(--bone);font-style:italic;min-height:1.6em}
+
+.finale.roar .stage{animation:shake .9s cubic-bezier(.36,.07,.19,.97) both}
+.finale.roar .media img,.finale.roar .media .ph{animation:zoom 1.4s cubic-bezier(.12,.8,.2,1) forwards}
+.finale.roar .flash{animation:flash 1.1s ease-out both}
+.finale.roar .ask{animation:slam .9s .55s cubic-bezier(.2,1.4,.4,1) forwards}
+.finale.roar .answer{animation:fadein 1.2s 1.4s var(--ease) forwards}
+@keyframes zoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+@keyframes flash{0%{opacity:0}12%{opacity:.85}100%{opacity:0}}
+@keyframes slam{from{opacity:0;transform:translateY(.15em) scale(1.08)}to{opacity:1;transform:none}}
+@keyframes shake{
+  10%,90%{transform:translate3d(-2px,1px,0)}
+  20%,80%{transform:translate3d(5px,-3px,0)}
+  30%,50%,70%{transform:translate3d(-9px,4px,0) rotate(-.3deg)}
+  40%,60%{transform:translate3d(9px,-4px,0) rotate(.3deg)}}
+
+footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
+
+/* ---------- Mobil ---------- */
+@media (max-width:760px){
+  .title span + span{padding-left:0}
+  .cue{display:none}
+  .clock{grid-template-columns:repeat(4,1fr);gap:0 .75rem}
+  .clock dt{font-size:.8rem}
+  .duel{grid-template-columns:1fr;gap:1.5rem}
+  .or{text-align:center}
+  .map{rotate:none!important;max-width:30rem;margin-inline:auto;width:100%}
+  .rules-grid{grid-template-columns:1fr}
+}
+
+/* ---------- Reduzierte Bewegung ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .fog::before,.fog::after,.map,.pending::before,.cue::after{animation:none!important}
+  .finale.roar .stage,.finale.roar .flash{animation:none!important}
+  .finale.roar .media img,.finale.roar .media .ph{transform:scale(1.02);animation:none!important}
+  .finale.roar .ask,.finale.roar .answer{opacity:1;transform:none;animation:none!important}
+  .intro .s{opacity:1!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · HERO ============ -->
+<header class="hero" id="top">
+  <div class="layer" data-speed="0.35">
+    <div class="media">
+      <!-- Platzhalter: Dämmerung, Bergkämme, Reiterin auf Raubsaurier, Flugsaurier in der Ferne -->
+      <svg class="ph" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1b2a2a"/><stop offset=".45" stop-color="#4a3b33"/>
+            <stop offset=".62" stop-color="#b8692e"/><stop offset=".7" stop-color="#e9a45a"/>
+          </linearGradient>
+          <radialGradient id="sun" cx=".62" cy=".64" r=".35"><stop offset="0" stop-color="#ffd38a" stop-opacity=".7"/><stop offset="1" stop-color="#ffd38a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky)"/>
+        <rect width="1600" height="900" fill="url(#sun)"/>
+        <path d="M0 620 L140 540 L260 585 L420 470 L560 560 L700 500 L860 590 L1000 480 L1160 560 L1300 505 L1460 570 L1600 520 V900 H0Z" fill="#5d4a40" opacity=".55"/>
+        <path d="M0 680 L180 600 L330 650 L470 580 L640 660 L820 590 L980 665 L1150 600 L1320 660 L1600 610 V900 H0Z" fill="#33302c" opacity=".85"/>
+        <path d="M0 900 V760 C200 735 380 715 560 725 C760 735 900 700 1060 712 C1240 726 1400 760 1600 745 V900Z" fill="#141c19"/>
+        <!-- Flugsaurier mit Reiter, weit hinten -->
+        <path d="M1215 300 l-46 -12 l26 10 l-14 2 l20 4 l14 -2 l14 2 l20 -4 l-14 -2 l26 -10z M1213 296 l2 -6 l3 6z" fill="#2a2522" opacity=".8"/>
+        <!-- Raubsaurier mit Jägerin -->
+        <g fill="#0f1513" transform="translate(560 640)">
+          <path d="M-210 20 C-150 6 -90 -2 -40 -6 C-20 -30 30 -38 70 -30 C95 -48 120 -70 150 -80 C170 -86 196 -82 210 -74 L214 -66 L188 -64 C176 -60 160 -50 148 -36 C138 -20 128 0 110 14 L120 60 L132 92 L112 92 L98 60 L86 30 C60 40 34 42 12 38 L20 70 L36 96 L14 96 L0 66 L-10 36 C-60 30 -130 30 -210 20Z"/>
+          <path d="M12 -34 C14 -60 22 -80 30 -96 L44 -96 C46 -80 50 -60 52 -36Z"/>
+          <circle cx="38" cy="-108" r="12"/>
+          <path d="M30 -82 L118 -128 L121 -123 L36 -76Z"/>
+          <path d="M40 -104 C30 -96 20 -80 22 -70 L16 -70 C14 -84 24 -100 36 -110Z"/>
+        </g>
+      </svg>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="images/hero-mobile.jpg">
+        <img class="plate" src="images/hero.jpg" alt="Eine Jägerin mit Gewehr reitet auf einem Raubsaurier über eine Lichtung oberhalb der Berge, weit hinten ein Reiter auf einem Flugsaurier." fetchpriority="high">
+      </picture>
+    </div>
+  </div>
+  <div class="fog" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <div class="hero-copy" data-speed="-0.12">
+    <h1 class="title"><span>Project</span><span>Primal</span></h1>
+    <p class="hero-date"><b>19.–21. Dezember 2026</b>&ensp;Vier bis sechs Überlebende</p>
+  </div>
+  <div class="cue" aria-hidden="true"></div>
+</header>
+
+<main>
+<!-- ============ 2 · COUNTDOWN ============ -->
+<section class="countdown" aria-labelledby="cd-h">
+  <div class="wrap">
+    <h2 id="cd-h">Bis zur Landung</h2>
+    <div id="clock-live">
+      <dl class="clock" aria-live="off">
+        <div><dt>Tage</dt><dd data-u="d">00</dd></div>
+        <div><dt>Stunden</dt><dd data-u="h">00</dd></div>
+        <div><dt>Minuten</dt><dd data-u="m">00</dd></div>
+        <div><dt>Sekunden</dt><dd data-u="s">00</dd></div>
+      </dl>
+    </div>
+    <p class="status" id="clock-status" hidden></p>
+    <p class="when">Wir landen am <strong>Samstag, 19. Dezember, um 12 Uhr mittags</strong>. Zurück kommt, wer bis Montag, den 21., durchhält.</p>
+  </div>
+</section>
+
+<!-- ============ 3 · EINLEITUNG ============ -->
+<section class="intro" aria-label="Einleitung">
+  <div class="wrap">
+    <p class="s">Drei Tage. Eine Welt, die älter ist als jede Regel.</p>
+    <p class="s">Wir wachen auf mit nichts als bloßen Händen und einem Armband, das niemand erklären kann.</p>
+    <p class="s">Ganz unten in der Nahrungskette fangen wir an. Wir hören erst auf, wenn wir an der Spitze stehen.</p>
+    <p class="s">Wer am Sonntag noch steht, <em>darf davon erzählen.</em></p>
+  </div>
+</section>
+
+<!-- ============ 4 · MAP-ENTSCHEIDUNG ============ -->
+<section class="maps" aria-labelledby="maps-h">
+  <div class="wrap">
+    <div class="maps-head">
+      <h2 id="maps-h">Wo wir landen</h2>
+      <p class="pending">Die Entscheidung fällt noch.</p>
+    </div>
+    <div class="duel">
+      <article class="map" aria-labelledby="m1">
+        <div class="map-img">
+          <div class="media">
+            <svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><linearGradient id="isl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22403a"/><stop offset=".6" stop-color="#2f5a4a"/><stop offset="1" stop-color="#1d2724"/></linearGradient></defs>
+              <rect width="400" height="500" fill="url(#isl)"/>
+              <path d="M0 300 C60 280 120 250 170 260 C190 200 220 150 250 140 C270 170 290 220 300 260 C340 255 370 270 400 280 V500 H0Z" fill="#183029"/>
+              <path d="M0 360 C80 330 160 340 220 330 C300 320 350 340 400 350 V500 H0Z" fill="#0f1f1b"/>
+              <path d="M250 140 L238 172 L262 172Z" fill="#d7dcd3" opacity=".5"/>
+            </svg>
+            <img class="plate" src="images/map-island.jpg" alt="Tropische Insel mit Dschungel, Strand und schneebedeckten Gipfeln im Norden." loading="lazy">
+          </div>
+        </div>
+        <div class="map-body">
+          <h3 id="m1">The Island</h3>
+          <p>Die Ursprungskarte. Dichter Dschungel, eisige Gipfel im Norden und Wächter, die am Ende auf uns warten.</p>
+          <dl class="stats">
+            <dt>Größe</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Mittel</dd>
+            <dt>Schwierigkeit</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Fordernd</dd>
+          </dl>
+        </div>
+      </article>
+
+      <span class="or" aria-hidden="true">oder</span>
+
+      <article class="map right" aria-labelledby="m2">
+        <div class="map-img">
+          <div class="media">
+            <svg class="ph" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <linearGradient id="rag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d1a"/><stop offset=".55" stop-color="#6a3320"/><stop offset="1" stop-color="#1d2724"/></linearGradient>
+                <radialGradient id="lava" cx=".55" cy=".36" r=".3"><stop offset="0" stop-color="#ffb35c" stop-opacity=".8"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="400" height="500" fill="url(#rag)"/>
+              <rect width="400" height="500" fill="url(#lava)"/>
+              <path d="M40 330 L190 190 L205 178 L222 178 L236 190 L380 330 V500 H40Z" fill="#241816"/>
+              <path d="M205 178 L222 178 L214 200Z" fill="#ff9d3a"/>
+              <path d="M0 380 C80 350 160 370 240 360 C320 350 360 370 400 380 V500 H0Z" fill="#120f0e"/>
+            </svg>
+            <img class="plate" src="images/map-ragnarok.jpg" alt="Raue Landschaft mit glühendem Vulkan, Wüstenschluchten und Eis." loading="lazy">
+          </div>
+        </div>
+        <div class="map-body">
+          <h3 id="m2">Ragnarok</h3>
+          <p>Größer, rauer, unberechenbarer. Ein Vulkan, Wüstenschluchten, Eishöhlen und Wyvern in der Tiefe.</p>
+          <dl class="stats">
+            <dt>Größe</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Groß</dd>
+            <dt>Schwierigkeit</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Gnadenlos</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 · REGELWERK ============ -->
+<section class="rules" aria-labelledby="rules-h">
+  <div class="wrap rules-grid">
+    <div>
+      <h2 id="rules-h">Das Regelwerk</h2>
+      <p class="lede">Punkte gibt es für das, was draußen zählt: zähmen, bauen, überleben. Die genauen Werte legen wir vor der Landung fest.</p>
+    </div>
+    <div>
+      <ol class="paragraphs">
+        <li><span class="n">§ 1</span><div><h3>Wertung</h3><p>Regel folgt.</p></div></li>
+        <li><span class="n">§ 2</span><div><h3>Zähmungen</h3><p>Regel folgt.</p></div></li>
+        <li><span class="n">§ 3</span><div><h3>Bosse und Höhlen</h3><p>Regel folgt.</p></div></li>
+        <li><span class="n">§ 4</span><div><h3>Tod und Strafpunkte</h3><p>Regel folgt.</p></div></li>
+      </ol>
+      <table class="points">
+        <caption>Punktetabelle</caption>
+        <thead><tr><th scope="col">Tat</th><th scope="col">Punkte</th></tr></thead>
+        <tbody>
+          <tr><td>Wird noch festgelegt</td><td>–</td></tr>
+          <tr><td>Wird noch festgelegt</td><td>–</td></tr>
+          <tr><td>Wird noch festgelegt</td><td>–</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · FINALE ============ -->
+<section class="finale" id="finale" aria-labelledby="ask">
+  <div class="stage">
+    <div class="media">
+      <svg class="ph" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="fsky" cx=".62" cy=".42" r=".7"><stop offset="0" stop-color="#8a3f1c"/><stop offset=".5" stop-color="#3a2a24"/><stop offset="1" stop-color="#121c19"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#fsky)"/>
+        <!-- brüllender Kopf, Profil nach links -->
+        <g fill="#0d1311">
+          <path d="M1600 260 C1480 230 1360 220 1250 240 C1150 258 1060 250 980 238 C930 230 880 238 850 262 L830 300 C860 306 900 300 930 310 L960 318 C1000 330 1060 330 1110 318 C1060 360 1000 420 960 470 C940 500 920 520 900 530 L940 548 C990 530 1040 500 1100 470 C1160 440 1220 430 1260 450 C1300 520 1330 640 1360 900 H1600Z"/>
+          <path d="M860 296 l10 22 l8 -18 l10 24 l9 -20 l10 22 l8 -18" fill="none" stroke="#d9d3c3" stroke-width="5" opacity=".7"/>
+          <path d="M915 520 l8 -22 l10 18 l9 -22 l10 18 l10 -20" fill="none" stroke="#d9d3c3" stroke-width="5" opacity=".6"/>
+          <circle cx="1080" cy="262" r="7" fill="#ffb35c"/>
+        </g>
+      </svg>
+      <picture>
+        <source media="(max-aspect-ratio: 4/5)" srcset="images/finale-mobile.jpg">
+        <img class="plate" src="images/finale.jpg" alt="Ein Tyrannosaurus brüllt mit aufgerissenem Maul in die Kamera, Glut und Staub wirbeln um ihn." loading="lazy">
+      </picture>
+    </div>
+    <div class="fog" aria-hidden="true"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <canvas class="embers" aria-hidden="true"></canvas>
+    <div class="flash" aria-hidden="true"></div>
+  </div>
+  <div class="finale-copy">
+    <h2 class="ask" id="ask">Bist du bereit?</h2>
+    <div class="answer">
+      <button class="btn" type="button" id="ready">Ich bin bereit</button>
+      <p class="reply" id="reply" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Project Primal. 19. bis 21. Dezember 2026. Ein privates Wochenende unter Freunden, kein offizielles Ark-Angebot.</div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---- Bilder: Platzhalter ersetzen, sobald die Datei existiert ---- */
+  document.querySelectorAll('img.plate').forEach(img => {
+    const media = img.closest('.media');
+    let fellBack = false;
+    const ok = () => { if (img.naturalWidth) media.classList.add('is-loaded'); };
+    const fail = () => {
+      const pic = img.parentElement;
+      // Hochformat fehlt? Dann das Querformat versuchen.
+      if (!fellBack && pic.tagName === 'PICTURE' && pic.querySelector('source')) {
+        fellBack = true;
+        pic.querySelectorAll('source').forEach(s => s.remove());
+        img.src = img.getAttribute('src');
+      }
+    };
+    img.addEventListener('load', ok);
+    img.addEventListener('error', fail);
+    if (img.complete) { img.naturalWidth ? ok() : (img.currentSrc || img.src) && fail(); }
+  });
+
+  /* ---- Countdown ---- */
+  const start = new Date('2026-12-19T12:00:00+01:00').getTime();
+  const end = new Date('2026-12-21T23:59:59+01:00').getTime();
+  const els = {}; document.querySelectorAll('.clock dd').forEach(d => els[d.dataset.u] = d);
+  const live = document.getElementById('clock-live'), status = document.getElementById('clock-status');
+  const pad = n => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now(), diff = start - now;
+    if (diff <= 0) {
+      live.hidden = true; status.hidden = false;
+      status.textContent = now < end ? 'Die Expedition läuft.' : 'Wir sind zurück. Fast alle.';
+      return;
+    }
+    const s = Math.floor(diff / 1000);
+    els.d.textContent = pad(Math.floor(s / 86400));
+    els.h.textContent = pad(Math.floor(s % 86400 / 3600));
+    els.m.textContent = pad(Math.floor(s % 3600 / 60));
+    els.s.textContent = pad(s % 60);
+    setTimeout(tick, 1000 - (now % 1000));
+  }
+  tick();
+
+  /* ---- Scroll: Parallax im Hero, Sätze aus dem Nebel ---- */
+  const hero = document.querySelector('.hero');
+  const parallax = [...hero.querySelectorAll('[data-speed]')];
+  const lines = [...document.querySelectorAll('.intro .s')];
+  let queued = false;
+  function onScroll() {
+    queued = false;
+    const y = scrollY, vh = innerHeight;
+    if (!reduce && y < vh * 1.2) parallax.forEach(el => el.style.transform = `translate3d(0,${y * el.dataset.speed}px,0)`);
+    if (!reduce) lines.forEach(l => {
+      const r = l.getBoundingClientRect(), c = (r.top + r.height / 2) / vh;
+      // hell in der Bildmitte, blass am Rand
+      const o = c > .78 ? Math.max(.12, 1 - (c - .78) * 4) : c < .12 ? Math.max(.12, c / .12) : 1;
+      l.style.setProperty('--o', o.toFixed(2));
+    });
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+
+  /* ---- Glut: Funken, die aufsteigen (nur wenn sichtbar) ---- */
+  function embers(canvas, count) {
+    if (reduce) return;
+    const ctx = canvas.getContext('2d');
+    let w, h, dpr, parts = [], running = false;
+    const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); w = canvas.clientWidth; h = canvas.clientHeight; canvas.width = w * dpr; canvas.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const spawn = (p = {}) => Object.assign(p, { x: Math.random() * w, y: h + Math.random() * h * .5, r: .6 + Math.random() * 1.8, vy: .25 + Math.random() * .7, vx: (Math.random() - .5) * .3, ph: Math.random() * 6.28, life: 0 });
+    size(); for (let i = 0; i < count; i++) { const p = spawn(); p.y = Math.random() * h; parts.push(p); }
+    function frame() {
+      if (!running) return;
+      ctx.clearRect(0, 0, w, h);
+      for (const p of parts) {
+        p.life++; p.ph += .02; p.y -= p.vy; p.x += p.vx + Math.sin(p.ph) * .35;
+        if (p.y < -10) spawn(p);
+        const a = Math.min(1, p.life / 60) * Math.max(0, Math.min(1, p.y / (h * .35)));
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283);
+        ctx.fillStyle = `rgba(255,${150 + (p.r * 30 | 0)},80,${a * .85})`;
+        ctx.shadowColor = 'rgba(255,140,50,.9)'; ctx.shadowBlur = 8;
+        ctx.fill();
+      }
+      requestAnimationFrame(frame);
+    }
+    new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(frame); }).observe(canvas);
+    addEventListener('resize', size);
+  }
+  const small = innerWidth < 760;
+  document.querySelectorAll('canvas.embers').forEach(c => embers(c, small ? 28 : 60));
+
+  /* ---- Finale: Brüllen, Blitz, Beben ---- */
+  const finale = document.getElementById('finale');
+  const roar = () => { finale.classList.remove('roar'); void finale.offsetWidth; finale.classList.add('roar'); };
+  new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { roar(); obs.disconnect(); } }, { threshold: .55 }).observe(finale);
+
+  const replies = ['Dann sehen wir uns am 19. Dezember um zwölf.', 'Gut. Bring Proviant mit.', 'Notiert. Es gibt kein Zurück mehr.'];
+  let n = 0;
+  document.getElementById('ready').addEventListener('click', () => {
+    document.getElementById('reply').textContent = replies[n++ % replies.length];
+    if (!reduce) { finale.querySelector('.stage').animate(
+      [{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(6px,-3px)' }, { transform: 'translate(0,0)' }],
+      { duration: 380, easing: 'ease-out' }); }
+  });
+})();
+</script>
+</body>
+</html>
