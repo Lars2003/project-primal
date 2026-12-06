@@ -181,23 +181,61 @@ h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-heig
 .cur td.tbd,.price.tbd{color:var(--ash);font-family:var(--serif);font-weight:400;font-style:italic;font-size:1rem}
 .cur-note{margin:1rem 0 0;color:var(--ash);font-size:.95rem;font-style:italic}
 .paragraphs{list-style:none;margin:0 0 clamp(3rem,8vh,5rem);padding:0;max-width:48rem}
-.paragraphs li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(235,229,214,.1)}
-.paragraphs li:first-child{border-top:1px solid rgba(235,229,214,.1)}
+.paragraphs > li{display:grid;grid-template-columns:3.2rem 1fr;gap:1rem;padding:1.25rem 0;border-bottom:1px solid rgba(235,229,214,.1)}
+.paragraphs > li:first-child{border-top:1px solid rgba(235,229,214,.1)}
 .paragraphs .n{font-family:var(--display);font-weight:700;font-variant-numeric:lining-nums;font-size:1.5rem;color:var(--ember);line-height:1.2}
 .paragraphs h3{font-family:var(--display);font-weight:700;font-size:1.7rem;line-height:1.1;margin:0 0 .35rem;letter-spacing:.01em}
 .paragraphs p{margin:0;color:var(--ash)}
 .market-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;margin-bottom:1.5rem}
 .market-head h3{font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.8rem,1.4rem + 1.4vw,2.6rem);line-height:1;margin:0;letter-spacing:.02em}
 .market-head p{margin:0;color:var(--ash)}
-.offers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.75rem,2vw,1.25rem)}
-.offers li{position:relative;display:flex;flex-direction:column;gap:.5rem;padding:1.4rem 1.25rem 1.25rem;background:var(--basalt);border-radius:4px;
-  box-shadow:0 0 0 1px rgba(235,229,214,.07);transition:transform .3s var(--ease), box-shadow .3s var(--ease)}
-.offers h4{font-family:var(--display);font-weight:700;font-size:1.45rem;line-height:1.1;margin:0}
-.offers p{margin:0;color:var(--ash);font-size:.95rem;line-height:1.5;flex:1}
-.price{align-self:flex-start;margin-top:.5rem;font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--night);background:var(--amber);border-radius:2px;padding:.2rem .7rem;font-variant-numeric:lining-nums}
-.price.tbd{background:none;padding:0}
+.bans{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.55rem;color:var(--ash)}
+.bans li{position:relative;padding-left:1.6rem}
+.bans li::before{content:"";position:absolute;left:0;top:.55em;width:.8rem;height:.8rem;
+  background:linear-gradient(45deg,transparent 42%,var(--ember) 42%,var(--ember) 58%,transparent 58%),linear-gradient(-45deg,transparent 42%,var(--ember) 42%,var(--ember) 58%,transparent 58%)}
+.bans b{color:var(--bone);font-weight:600}
+.upgrades{width:100%;border-collapse:separate;border-spacing:0;background:var(--basalt);border-radius:4px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(235,229,214,.07), 0 1.5rem 3rem -1.5rem rgba(0,0,0,.6)}
+.upgrades thead th{padding:1.1rem 1rem .9rem;text-align:center;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;
+  font-size:1.05rem;color:var(--ash);border-bottom:1px solid rgba(235,229,214,.1)}
+.tier{display:block;margin:0 auto .35rem;font-size:1.6rem;line-height:1;color:var(--amber);font-variant-numeric:lining-nums}
+.tier.t1{opacity:.55}.tier.t2{opacity:.8}.tier.t3{text-shadow:0 0 .5em rgba(240,138,44,.7)}
+.upgrades thead th:last-child,.upgrades td:last-child{background:linear-gradient(rgba(240,138,44,.07),rgba(240,138,44,.07))}
+.upgrades tr.group th{padding:1.4rem 1.25rem .5rem;text-align:left;font-family:var(--serif);font-weight:400;font-style:italic;font-size:.9rem;color:var(--ember);
+  letter-spacing:.02em;background:none}
+.upgrades tbody th[scope="row"]{padding:1rem 1.25rem;text-align:left;font-weight:400;vertical-align:middle;width:36%}
+.up{display:grid;grid-template-columns:2.4rem 1fr;column-gap:.85rem;align-items:start}
+.up-name,.up-desc{grid-column:2}
+.upgrades tbody tr:not(.group) > *{border-top:1px solid rgba(235,229,214,.07)}
+.up-icon{grid-row:1 / span 2;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(240,138,44,.1);box-shadow:inset 0 0 0 1px rgba(240,138,44,.35)}
+.up-icon svg{width:1.2rem;height:1.2rem;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.up-name{font-family:var(--display);font-weight:700;font-size:1.4rem;line-height:1.15;color:var(--bone)}
+.up-desc{color:var(--ash);font-size:.9rem;line-height:1.45;margin-top:.15rem}
+.upgrades td{padding:1rem;text-align:center;vertical-align:middle;width:21.33%}
+.upgrades .v{display:block;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.2;color:var(--bone);font-variant-numeric:lining-nums}
+.upgrades .cost{display:inline-block;margin-top:.45rem;padding:.1rem .55rem;border-radius:2px;font-family:var(--display);font-weight:700;font-size:.95rem;
+  color:var(--amber);box-shadow:inset 0 0 0 1px rgba(240,138,44,.4);font-variant-numeric:lining-nums}
+.upgrades td:last-child .cost{color:var(--night);background:var(--amber);box-shadow:none}
+.upgrades .rule{color:var(--ash)}
+.upgrades .extra{display:block;font-size:.8rem;font-style:italic;color:var(--ash)}
+.market-note{margin:1rem 0 0;color:var(--ash);font-style:italic;font-size:.95rem}
 @media (hover:hover) and (pointer:fine){
-  .offers li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(240,138,44,.35), 0 1rem 2rem -1rem rgba(0,0,0,.6)}
+  .upgrades tbody tr:not(.group):hover > *{background-color:rgba(235,229,214,.03)}
+}
+@media (max-width:760px){
+  .upgrades,.upgrades tbody,.upgrades tr,.upgrades th,.upgrades td{display:block;width:auto}
+  .upgrades{background:none;box-shadow:none}
+  .upgrades thead{display:none}
+  .upgrades tr.group th{padding:1.5rem 0 .6rem}
+  .upgrades tbody tr:not(.group){background:var(--basalt);border-radius:4px;margin-bottom:.75rem;box-shadow:0 0 0 1px rgba(235,229,214,.07);
+    display:grid;grid-template-columns:repeat(3,1fr)}
+  .upgrades tbody tr:not(.group) > *{border-top:0}
+  .upgrades tbody th[scope="row"]{grid-column:1 / -1;width:auto;padding:1.1rem 1.1rem .8rem}
+  .upgrades td{padding:.75rem .4rem 1rem;border-left:1px solid rgba(235,229,214,.07)!important;background:none!important}
+  .upgrades td:nth-of-type(1){border-left:0!important}
+  .upgrades td::before{content:attr(data-tier);display:block;margin-bottom:.3rem;font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber)}
+  .upgrades td:last-child::before{text-shadow:0 0 .5em rgba(240,138,44,.7)}
+  .upgrades .v{font-size:1.1rem}
 }
 
 /* Finale */
@@ -241,9 +279,6 @@ h2{font-family:var(--display);font-weight:700;text-transform:uppercase;line-heig
 footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
 
 /* ---------- Mobil ---------- */
-@media (max-width:1000px){
-  .offers{grid-template-columns:1fr 1fr}
-}
 @media (max-width:760px){
   .title{font-size:16vw}
   .ask{font-size:14vw}
@@ -256,8 +291,6 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
   .map{rotate:none!important;max-width:26rem;margin-inline:auto;width:100%}
   .currencies{grid-template-columns:1fr}
 }
-
-@media (max-width:520px){.offers{grid-template-columns:1fr}}
 
 /* ---------- Reduzierte Bewegung ---------- */
 @media (prefers-reduced-motion:reduce){
@@ -382,6 +415,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
             <dl class="stats">
               <dt>Größe</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Mittel</dd>
               <dt>Schwierigkeit</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Fordernd</dd>
+              <dt>Ressourcen</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span>Eher wenig</dd>
             </dl>
             <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>Zurück zum Bild</span>
           </div>
@@ -419,6 +453,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
             <dl class="stats">
               <dt>Größe</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>Groß</dd>
               <dt>Schwierigkeit</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Gnadenlos</dd>
+              <dt>Ressourcen</dt><dd><span class="marks" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>Reichlich</dd>
             </dl>
             <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>Zurück zum Bild</span>
           </div>
@@ -471,22 +506,57 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
     </div>
 
     <ol class="paragraphs">
-      <li><span class="n">§ 1</span><div><h3>Raids und Beute</h3><p>Ein Raid gilt als erfolgreich, sobald die Smithy des gegnerischen Teams zerstört ist. Danach sucht sich das Raider-Team fünf Items oder Ressourcen aus. Wer „Metall“ wählt, bekommt das gesamte Metall der Base.</p></div></li>
-      <li><span class="n">§ 2</span><div><h3>Events</h3><p>In regelmäßigen Abständen und nach Absprache, etwa ein Deathmatch oder eine Phase ohne Grenzen. Der Sieg bringt Coins.</p></div></li>
-      <li><span class="n">§ 3</span><div><h3>Aufholregel</h3><p>Wer 10 Siegpunkte hinter dem Erstplatzierten liegt, kauft am Marktplatz zum halben Preis.</p></div></li>
+      <li><span class="n">§ 1</span><div><h3>Grundregeln</h3>
+        <ul class="bans">
+          <li><b>Stegosaurier</b> dürfen nicht für Raids eingesetzt werden.</li>
+          <li><b>Flugsaurier</b> sind zu Beginn verboten. Freischalten nur über den Marktplatz.</li>
+          <li><b>Nur ein Teil der Map</b> ist zugänglich.</li>
+          <li><b>Höchstens zwei Turrets</b> pro Team, <b>Heavy-Turrets</b> sind verboten. Mehr nur über den Marktplatz.</li>
+        </ul></div></li>
+      <li><span class="n">§ 2</span><div><h3>Raids und Beute</h3><p>Ein Raid gilt als erfolgreich, sobald die Smithy des gegnerischen Teams zerstört ist. Danach sucht sich das Raider-Team fünf Items oder Ressourcen aus. Wer „Metall“ wählt, bekommt das gesamte Metall der Base.</p></div></li>
+      <li><span class="n">§ 3</span><div><h3>Events</h3><p>In regelmäßigen Abständen und nach Absprache, etwa ein Deathmatch oder eine Phase ohne Grenzen. Der Sieg bringt Coins.</p></div></li>
+      <li><span class="n">§ 4</span><div><h3>Aufholregel</h3><p>Wer 10 Siegpunkte hinter dem Erstplatzierten liegt, kauft am Marktplatz zum halben Preis.</p></div></li>
     </ol>
 
     <div class="market">
       <div class="market-head">
         <h3>Der Marktplatz</h3>
-        <p>Coins gegen Vorteile. Ausgegeben wird nur, was man sich erkämpft hat.</p>
+        <p>Coins gegen Upgrades. Jedes Upgrade hat drei Stufen.</p>
       </div>
-      <ul class="offers">
-        <li><h4>Flugsaurier-Erlaubnis</h4><p>Dein Team darf fliegende Kreaturen zähmen und reiten.</p><span class="price">2 Coins</span></li>
-        <li><h4>Verstärkte Verteidigung</h4><p>Zwei zusätzliche Geschütztürme für die eigene Base.</p><span class="price">1 Coin</span></li>
-        <li><h4>Wunsch-Item</h4><p>Ein Item nach Wahl, in Qualität 5 oder Qualität 10.</p><span class="price tbd">Preis folgt</span></li>
-        <li><h4>Item-Safe</h4><p>Zwei Inventarplätze sind geschützt und können nach einem Tod nicht gestohlen werden.</p><span class="price tbd">Preis folgt</span></li>
-      </ul>
+      <table class="upgrades">
+        <caption class="visually-hidden">Upgrades am Marktplatz mit drei Stufen</caption>
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Upgrade</span></th>
+            <th scope="col"><span class="tier t1">I</span>Stufe</th>
+            <th scope="col"><span class="tier t2">II</span>Stufe</th>
+            <th scope="col"><span class="tier t3">III</span>Stufe</th></tr>
+        </thead>
+        <tbody>
+          <tr class="group"><th colspan="4" scope="colgroup">Dauerhafte Freischaltungen <span class="rule">· Stufen nur nacheinander kaufbar</span></th></tr>
+          <tr>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 14c4-1 7-4 10-9 1 4 4 7 10 8-4 1-7 2-10 6-3-3-6-4-10-5z"/></svg></span><span class="up-name">Flugsaurier-Erlaubnis</span><span class="up-desc">Dein Team darf Flugsaurier zähmen und reiten.</span></div></th>
+            <td data-tier="Stufe I"><span class="v">1 Flugsaurier</span><span class="cost">4 Coins</span></td><td data-tier="Stufe II"><span class="v">2 Flugsaurier</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Unbegrenzt</span><span class="cost">3 Coins</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="up-name">Item-Safe</span><span class="up-desc">Geschützte Inventarplätze, die bei einem Tod nicht gestohlen werden können.</span></div></th>
+            <td data-tier="Stufe I"><span class="v">2 Items</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">4 Items</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">6 Items</span><span class="cost">2 Coins</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V9h12v12M4 9h16M9 9V4h6v5M10 21v-5h4v5"/></svg></span><span class="up-name">Verstärkte Verteidigung</span><span class="up-desc">Mehr Turrets für die eigene Base.</span></div></th>
+            <td data-tier="Stufe I"><span class="v">+1 Turret</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">+3 Turrets</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">+1 Heavy-Turret</span><span class="extra">zusätzlich</span><span class="cost">4 Coins</span></td>
+          </tr>
+          <tr class="group"><th colspan="4" scope="colgroup">Einmalige Käufe <span class="rule">· beliebige Stufe, beliebig oft</span></th></tr>
+          <tr>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg></span><span class="up-name">Wunsch-Item</span><span class="up-desc">Ein Item nach Wahl, etwa bessere Werkzeuge oder Waffen.</span></div></th>
+            <td data-tier="Stufe I"><span class="v">Qualität 4</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">Qualität 7</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Blueprint, Qualität 10</span><span class="cost">5 Coins</span></td>
+          </tr>
+          <tr>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg></span><span class="up-name">Ressourcen</span><span class="up-desc">Ressourcen nach Wahl, direkt geliefert.</span></div></th>
+            <td data-tier="Stufe I"><span class="v">200</span><span class="cost">1 Coin</span></td><td data-tier="Stufe II"><span class="v">1.000</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">10.000</span><span class="cost">4 Coins</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="market-note">Bei 10 Siegpunkten Rückstand auf Platz 1 kostet alles nur die Hälfte (§ 4).</p>
     </div>
   </div>
 </section>
