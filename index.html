@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="config.js"></script>
 <style>
 /* ---------- Tokens ---------- */
 :root{
@@ -338,6 +339,69 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
   .face{transition:none}
   .map.flipped .front{visibility:hidden}
 }
+/* ===== Chronik-Knopf ===== */
+.to-chronik{display:flex;justify-content:center;margin-top:clamp(3.5rem,9vh,5.5rem)}
+.chronik-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:1.4rem;padding:1.25rem 1.6rem 1.25rem 2rem;border-radius:3px;text-decoration:none;color:var(--bone);
+  background:linear-gradient(135deg, rgba(240,138,44,.14), rgba(240,138,44,.03) 60%), var(--basalt);
+  box-shadow:inset 0 0 0 1px rgba(240,138,44,.45), 0 1.5rem 3rem -1.5rem rgba(0,0,0,.7), 0 0 2.5rem -1rem rgba(240,138,44,.35);
+  transition:box-shadow .4s var(--ease), transform .2s var(--ease);-webkit-tap-highlight-color:transparent}
+.cb-title{display:block;font-family:var(--display);font-weight:700;text-transform:uppercase;font-size:clamp(1.6rem,1.3rem + 1vw,2.1rem);line-height:1;letter-spacing:.04em}
+.cb-sub{display:block;margin-top:.4rem;font-size:.85rem;color:var(--ash)}
+.cb-arrow{flex:none;width:1.6rem;height:1.6rem;fill:none;stroke:var(--amber);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.cb-glow{position:absolute;inset:-1px;z-index:-1;pointer-events:none;background:linear-gradient(105deg, transparent 30%, rgba(255,197,110,.22) 50%, transparent 70%);transform:translateX(-120%);animation:sweep 6s 1.5s var(--ease) infinite}
+@keyframes sweep{0%{transform:translateX(-120%)}30%,100%{transform:translateX(120%)}}
+@media (hover:hover) and (pointer:fine){
+  .chronik-btn:hover{box-shadow:inset 0 0 0 1px var(--amber), 0 1.5rem 3rem -1.5rem rgba(0,0,0,.7), 0 0 3.5rem -.5rem rgba(240,138,44,.5)}
+  .chronik-btn:hover .cb-arrow{transform:translateX(5px)}
+}
+.chronik-btn:active{transform:scale(.98)}
+.ripple{position:absolute;z-index:-1;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle, rgba(255,214,150,.9), rgba(240,138,44,.5) 40%, rgba(240,138,44,0) 70%);animation:ripple .6s var(--ease) forwards}
+@keyframes ripple{to{transform:scale(60);opacity:0}}
+body.leaving{animation:leave .45s ease-in forwards}
+@keyframes leave{to{opacity:0}}
+
+/* ===== Anmeldung im Finale ===== */
+.hidden{display:none!important}
+.join{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
+.join input{width:min(15rem,68vw);font:inherit;font-size:1.15rem;color:var(--bone);background:rgba(18,28,25,.78);border:1px solid rgba(255,197,110,.55);border-radius:2px;padding:.75rem 1rem;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.join input::placeholder{color:#8f978f}
+.join .btn{font-size:1.25rem;padding:.75rem 1.3rem}
+.btn[disabled]{opacity:.6;cursor:progress}
+.joined{margin:0;font-family:var(--display);font-weight:700;font-size:1.5rem;letter-spacing:.02em;color:var(--bone);text-shadow:0 .05em .4em rgba(0,0,0,.6)}
+.joined b{color:var(--amber);font-weight:700}
+.linkish{display:block;margin:.35rem auto 0;border:0;background:none;color:var(--ash);font-family:var(--serif);font-weight:400;font-size:.9rem;letter-spacing:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.25rem .5rem}
+.linkish.armed{color:var(--amber)}
+
+/* ===== Die Überlebenden ===== */
+.crew{padding:clamp(4rem,11vh,7rem) 0 clamp(2rem,6vh,4rem)}
+.crew-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;margin-bottom:1.75rem}
+.crew-head h2{margin:0}
+.crew-count{margin:0;color:var(--ash)}
+.crew-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+footer{padding-right:4.5rem}
+.crew-list li{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;background:var(--basalt);border-radius:4px;box-shadow:0 0 0 1px rgba(235,229,214,.07)}
+.crew-list .av{flex:none;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(240,138,44,.1);box-shadow:inset 0 0 0 1px rgba(240,138,44,.35)}
+.crew-list .av svg{width:1.2rem;height:1.2rem;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round}
+.crew-list .nm{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.1;overflow-wrap:anywhere}
+.crew-list .nm small{display:block;font-family:var(--serif);font-weight:400;font-size:.75rem;color:var(--ember)}
+.crew-list li.me{box-shadow:0 0 0 1px rgba(240,138,44,.55), 0 0 1.5rem -.5rem rgba(240,138,44,.4)}
+.crew-list li.in{animation:popin .7s var(--ease)}
+@keyframes popin{from{opacity:0;transform:translateY(10px)}}
+.crew-list .empty{grid-column:1 / -1;background:none;box-shadow:none;padding:0;color:var(--ash);font-style:italic}
+
+/* ===== Ton-Schalter ===== */
+.sound{position:fixed;right:max(1rem, env(safe-area-inset-right));bottom:max(1rem, env(safe-area-inset-bottom));z-index:30;width:2.75rem;height:2.75rem;display:grid;place-items:center;
+  border:0;border-radius:50%;cursor:pointer;background:rgba(18,28,25,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 0 1px rgba(235,229,214,.15);opacity:.55;transition:opacity .3s;-webkit-tap-highlight-color:transparent}
+.sound:hover,.sound:focus-visible{opacity:1}
+.sound svg{width:1.25rem;height:1.25rem;fill:none;stroke:var(--bone);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sound .mute{display:none}
+.sound[aria-pressed="false"] .wave{display:none}
+.sound[aria-pressed="false"] .mute{display:inline}
+.sound.playing .wave{animation:wv 2.6s ease-in-out infinite}
+@keyframes wv{50%{opacity:.4}}
 </style>
 </head>
 <body>
@@ -531,7 +595,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
             <tr><th scope="row">Erfolgreicher Raid</th><td>+3</td></tr>
             <tr><th scope="row">Von einem Spieler getötet werden</th><td>+2</td></tr>
             <tr><th scope="row">Die eigene Base wird geraidet</th><td>+5</td></tr>
-            <tr><th scope="row">Event gewinnen</th><td class="tbd">folgt</td></tr>
+            <tr><th scope="row">Event gewinnen</th><td>+5</td></tr>
           </tbody>
         </table>
         <p class="cur-note">Wer verliert, bekommt Coins, damit das Spiel bis zum Ende spannend bleibt.</p>
@@ -592,6 +656,14 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
       </table>
       <p class="market-note">Bei 10 Siegpunkten Rückstand auf Platz 1 kostet alles nur die Hälfte (§ 4).</p>
     </div>
+
+    <div class="to-chronik">
+      <a class="chronik-btn" href="chronik.html" id="chronik-btn">
+        <span class="cb-glow" aria-hidden="true"></span>
+        <span class="cb-text"><span class="cb-title">Zur Chronik</span><span class="cb-sub">Live-Stand: Siegpunkte, Coins und Upgrades</span></span>
+        <svg class="cb-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 
@@ -626,11 +698,32 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
     <h2 class="ask" id="ask">Bist du bereit?</h2>
     <div class="answer">
       <button class="btn" type="button" id="ready">Ich bin bereit</button>
+      <form class="join hidden" id="join" autocomplete="off">
+        <label class="visually-hidden" for="join-name">Dein Name</label>
+        <input id="join-name" name="name" maxlength="24" placeholder="Dein Name" required enterkeyhint="done">
+        <button class="btn" type="submit" id="join-go">Eintragen</button>
+      </form>
+      <p class="joined hidden" id="joined"><span id="joined-text"></span> <button type="button" class="linkish" id="leave">Abmelden</button></p>
       <p class="reply" id="reply" aria-live="polite"></p>
     </div>
   </div>
 </section>
+
+<!-- ============ 7 · DIE ÜBERLEBENDEN ============ -->
+<section class="crew hidden" id="crew" aria-labelledby="crew-h">
+  <div class="wrap">
+    <div class="crew-head">
+      <h2 id="crew-h">Die Überlebenden</h2>
+      <p class="crew-count" id="crew-count"></p>
+    </div>
+    <ul class="crew-list" id="crew-list"></ul>
+  </div>
+</section>
 </main>
+
+<button class="sound hidden" type="button" id="sound" aria-pressed="true" aria-label="Ton ausschalten">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+</button>
 
 <footer>
   <div class="wrap">Project Primal. 19. bis 21. Dezember 2026. Ein privates Wochenende unter Freunden, kein offizielles Ark-Angebot.</div>
@@ -742,16 +835,250 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
 
   /* ---- Finale: Brüllen, Blitz, Beben ---- */
   const finale = document.getElementById('finale');
-  const roar = () => { finale.classList.remove('roar'); void finale.offsetWidth; finale.classList.add('roar'); };
+  const roar = () => { finale.classList.remove('roar'); void finale.offsetWidth; finale.classList.add('roar'); playRoar(); };
   new IntersectionObserver(([e], obs) => { if (e.isIntersecting) { roar(); obs.disconnect(); } }, { threshold: .55 }).observe(finale);
+
+  /* =========================================================
+     Verbindung zur Google-Tabelle (Adresse steht in config.js)
+     ========================================================= */
+  const API = (window.PRIMAL_API || '').trim();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const store = {
+    get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+  };
+  async function apiGet() {
+    const r = await fetch(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error);
+    return d;
+  }
+  async function apiPost(payload) {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify(payload) });
+    const d = await r.json();
+    if (!d.ok) { const err = new Error(d.error); err.server = true; throw err; }
+    return d;
+  }
+  const friendly = e => (e && e.server ? e.message : 'Gerade keine Verbindung. Versuch es gleich nochmal.');
+
+  /* ---- Anmeldung: „Ich bin bereit“ ---- */
+  const readyBtn = $('#ready'), joinForm = $('#join'), joinName = $('#join-name'), joinGo = $('#join-go');
+  const joined = $('#joined'), joinedText = $('#joined-text'), leaveBtn = $('#leave'), reply = $('#reply');
+  let me = store.get('primal-me');
+
+  function shake() {
+    if (reduce) return;
+    finale.querySelector('.stage').animate(
+      [{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(6px,-3px)' }, { transform: 'translate(0,0)' }],
+      { duration: 380, easing: 'ease-out' });
+  }
+  function showJoinState() {
+    readyBtn.classList.toggle('hidden', !!me);
+    joined.classList.toggle('hidden', !me);
+    if (me) { joinForm.classList.add('hidden'); joinedText.innerHTML = `Du bist dabei, <b>${esc(me.name)}</b>.`; }
+  }
+  function token() {
+    const a = new Uint8Array(16);
+    (window.crypto || {}).getRandomValues ? crypto.getRandomValues(a) : a.forEach((_, i) => a[i] = Math.random() * 256);
+    return [...a].map(b => b.toString(16).padStart(2, '0')).join('');
+  }
 
   const replies = ['Dann sehen wir uns am 19. Dezember um zwölf.', 'Gut. Bring Proviant mit.', 'Notiert. Es gibt kein Zurück mehr.'];
   let n = 0;
-  document.getElementById('ready').addEventListener('click', () => {
-    document.getElementById('reply').textContent = replies[n++ % replies.length];
-    if (!reduce) { finale.querySelector('.stage').animate(
-      [{ transform: 'translate(0,0)' }, { transform: 'translate(-6px,3px)' }, { transform: 'translate(6px,-3px)' }, { transform: 'translate(0,0)' }],
-      { duration: 380, easing: 'ease-out' }); }
+  readyBtn.addEventListener('click', () => {
+    if (!API) { reply.textContent = replies[n++ % replies.length]; shake(); return; }
+    readyBtn.classList.add('hidden');
+    joinForm.classList.remove('hidden');
+    reply.textContent = 'Wie lautet dein Name, Überlebender?';
+    joinName.focus({ preventScroll: true });
+  });
+  joinForm.addEventListener('submit', async e => {
+    e.preventDefault();
+    const name = joinName.value.trim();
+    if (name.length < 2) { reply.textContent = 'Mindestens zwei Buchstaben, bitte.'; return; }
+    joinGo.disabled = true; joinGo.textContent = 'Einen Moment …';
+    const t = token();
+    try {
+      const d = await apiPost({ action: 'signup', name, token: t });
+      me = { id: d.player.id, name: d.player.name, token: t };
+      store.set('primal-me', me);
+      joinName.value = '';
+      reply.textContent = 'Notiert. Es gibt kein Zurück mehr.';
+      shake(); showJoinState(); renderCrew(d);
+    } catch (err) {
+      reply.textContent = friendly(err);
+    } finally {
+      joinGo.disabled = false; joinGo.textContent = 'Eintragen';
+    }
+  });
+  let leaveTimer;
+  leaveBtn.addEventListener('click', async () => {
+    if (!leaveBtn.classList.contains('armed')) {
+      leaveBtn.classList.add('armed'); leaveBtn.textContent = 'Wirklich abmelden?';
+      leaveTimer = setTimeout(() => { leaveBtn.classList.remove('armed'); leaveBtn.textContent = 'Abmelden'; }, 3500);
+      return;
+    }
+    clearTimeout(leaveTimer);
+    leaveBtn.disabled = true;
+    try {
+      const d = await apiPost({ action: 'leave', id: me.id, token: me.token });
+      me = null; store.del('primal-me');
+      reply.textContent = 'Du wurdest ausgetragen. Die Tür bleibt offen.';
+      showJoinState(); renderCrew(d);
+    } catch (err) {
+      reply.textContent = friendly(err);
+    } finally {
+      leaveBtn.disabled = false; leaveBtn.classList.remove('armed'); leaveBtn.textContent = 'Abmelden';
+    }
+  });
+
+  /* ---- Die Überlebenden ---- */
+  const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>';
+  let crewSeen = null;
+  function renderCrew(state) {
+    const players = state.players || [];
+    if (me && !players.some(p => p.id === me.id)) { me = null; store.del('primal-me'); showJoinState(); }
+    $('#crew').classList.remove('hidden');
+    $('#crew-count').textContent = players.length === 1 ? '1 hat sich gemeldet' : players.length + ' haben sich gemeldet';
+    $('#crew-list').innerHTML = players.length ? players.map(p => {
+      const mine = me && p.id === me.id, fresh = crewSeen && !crewSeen.has(p.id);
+      return `<li class="${mine ? 'me' : ''} ${fresh ? 'in' : ''}"><span class="av">${PERSON}</span><span class="nm">${esc(p.name)}${mine ? '<small>Das bist du</small>' : ''}</span></li>`;
+    }).join('') : '<li class="empty">Noch hat sich niemand gemeldet. Sei der Erste.</li>';
+    crewSeen = new Set(players.map(p => p.id));
+  }
+  let crewLoaded = 0;
+  function loadCrew() {
+    if (!API || Date.now() - crewLoaded < 20000) return;
+    crewLoaded = Date.now();
+    apiGet().then(renderCrew).catch(() => { crewLoaded = 0; });
+  }
+  if (API) {
+    showJoinState();
+    loadCrew();
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) loadCrew(); }, { rootMargin: '200px' }).observe(finale);
+  }
+
+  /* ---- Chronik-Knopf: Glut-Welle, dann sanft hinüber ---- */
+  const cb = $('#chronik-btn');
+  cb.addEventListener('click', e => {
+    if (reduce || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    const r = cb.getBoundingClientRect(), dot = document.createElement('span');
+    const kb = e.detail === 0;
+    dot.className = 'ripple';
+    dot.style.left = (kb ? r.width / 2 : e.clientX - r.left) + 'px';
+    dot.style.top = (kb ? r.height / 2 : e.clientY - r.top) + 'px';
+    cb.appendChild(dot);
+    fadeSound();
+    setTimeout(() => document.body.classList.add('leaving'), 180);
+    setTimeout(() => { location.href = cb.href; }, 620);
+  });
+  addEventListener('pageshow', () => {
+    document.body.classList.remove('leaving');
+    cb.querySelectorAll('.ripple').forEach(x => x.remove());
+  });
+
+  /* =========================================================
+     Ton: Dschungel leise im Hintergrund, Brüllen beim Finale
+     (sounds/jungle.mp3 und sounds/roar.mp3; fehlen sie, bleibt alles stumm)
+     ========================================================= */
+  const AC = window.AudioContext || window.webkitAudioContext;
+  const JUNGLE_VOL = 0.14, ROAR_VOL = 0.6;
+  const snd = { on: store.get('primal-sound') !== 'off', ctx: null, master: null, jungle: null, roar: null, src: null, started: false };
+  const soundBtn = $('#sound');
+
+  function soundUi() {
+    soundBtn.setAttribute('aria-pressed', snd.on);
+    soundBtn.setAttribute('aria-label', snd.on ? 'Ton ausschalten' : 'Ton einschalten');
+    soundBtn.classList.toggle('playing', snd.on && snd.started);
+  }
+  async function loadBuffer(url) {
+    const r = await fetch(url);
+    if (!r.ok) throw new Error('fehlt');
+    const data = await r.arrayBuffer();
+    return new Promise((res, rej) => snd.ctx.decodeAudioData(data, res, rej));
+  }
+  function startJungle() {
+    if (snd.started || !snd.jungle) return;
+    snd.started = true;
+    snd.src = snd.ctx.createBufferSource();
+    snd.src.buffer = snd.jungle; snd.src.loop = true;
+    snd.src.connect(snd.master);
+    const now = snd.ctx.currentTime;
+    snd.master.gain.setValueAtTime(0, now);
+    snd.master.gain.linearRampToValueAtTime(JUNGLE_VOL, now + 4);
+    snd.src.start();
+    soundUi();
+  }
+  function unlock() {
+    if (!snd.ctx || !snd.on) return;
+    snd.ctx.resume().then(startJungle).catch(() => {});
+  }
+  function fadeSound() {
+    if (!snd.ctx || !snd.started) return;
+    const now = snd.ctx.currentTime;
+    snd.master.gain.cancelScheduledValues(now);
+    snd.master.gain.setValueAtTime(snd.master.gain.value, now);
+    snd.master.gain.linearRampToValueAtTime(0, now + .5);
+  }
+  function playRoar() {
+    if (!snd.ctx || !snd.on || !snd.roar || snd.ctx.state !== 'running') return;
+    const src = snd.ctx.createBufferSource(), g = snd.ctx.createGain();
+    g.gain.value = ROAR_VOL;
+    src.buffer = snd.roar; src.connect(g).connect(snd.ctx.destination);
+    // Dschungel kurz leiser, damit das Brüllen wirkt
+    if (snd.started) {
+      const now = snd.ctx.currentTime;
+      snd.master.gain.cancelScheduledValues(now);
+      snd.master.gain.setValueAtTime(snd.master.gain.value, now);
+      snd.master.gain.linearRampToValueAtTime(JUNGLE_VOL * .25, now + .2);
+      snd.master.gain.linearRampToValueAtTime(JUNGLE_VOL, now + snd.roar.duration + 2.5);
+    }
+    src.start();
+  }
+
+  if (AC) {
+    try {
+      snd.ctx = new AC();
+      snd.master = snd.ctx.createGain();
+      snd.master.gain.value = 0;
+      snd.master.connect(snd.ctx.destination);
+      loadBuffer('sounds/jungle.mp3').then(buf => {
+        snd.jungle = buf;
+        soundBtn.classList.remove('hidden');
+        soundUi();
+        if (snd.ctx.state === 'running' && snd.on) startJungle();
+      }).catch(() => {});
+      loadBuffer('sounds/roar.mp3').then(buf => { snd.roar = buf; }).catch(() => {});
+      // Browser erlauben Ton erst nach dem ersten Antippen oder Klicken
+      ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, unlock, { passive: true }));
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) snd.ctx.suspend();
+        else if (snd.on && snd.started) snd.ctx.resume();
+      });
+    } catch (e) { snd.ctx = null; }
+  }
+
+  soundBtn.addEventListener('click', () => {
+    snd.on = !snd.on;
+    store.set('primal-sound', snd.on ? 'on' : 'off');
+    if (snd.on) {
+      snd.ctx.resume().then(() => {
+        if (!snd.started) startJungle();
+        else {
+          const now = snd.ctx.currentTime;
+          snd.master.gain.cancelScheduledValues(now);
+          snd.master.gain.setValueAtTime(0, now);
+          snd.master.gain.linearRampToValueAtTime(JUNGLE_VOL, now + 1.5);
+        }
+      });
+    } else {
+      fadeSound();
+      setTimeout(() => { if (!snd.on) snd.ctx.suspend(); }, 550);
+    }
+    soundUi();
   });
 })();
 </script>

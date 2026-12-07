@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Project Primal · Admin</title>
+<meta name="theme-color" content="#121c19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<script src="config.js"></script>
+<style>
+:root{
+  --night:#121c19; --basalt:#1d2724; --stone:#26322e; --ash:#9aa49c; --bone:#ebe5d6;
+  --ember:#f08a2c; --amber:#ffc56e; --red:#e2674f;
+  --display:"Cormorant Garamond", Georgia, serif; --serif:"Spectral", Georgia, serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);color:var(--bone);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--serif);font-size:1.05rem;line-height:1.5;padding-bottom:6rem}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{width:min(100% - 2rem, 44rem);margin-inline:auto}
+h1,h2{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1;margin:0}
+h1{font-size:1.9rem}
+h2{font-size:1.45rem;margin:0 0 .9rem;color:var(--bone)}
+.muted{color:var(--ash)}
+.hidden{display:none!important}
+
+/* Kopf */
+.top{padding:1.25rem 0 .75rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.top a{color:var(--ash);font-size:.9rem;text-decoration:none}
+.top a:hover{color:var(--amber)}
+.conn{display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;color:var(--ash)}
+.conn::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:var(--ash)}
+.conn.ok::before{background:#7fc37a}
+.conn.err::before{background:var(--red)}
+
+/* Stand-Leiste */
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(8.5rem,1fr);gap:.5rem;overflow-x:auto;padding-bottom:.25rem;margin-bottom:1rem;scrollbar-width:none}
+.board::-webkit-scrollbar{display:none}
+.mini{background:var(--basalt);border-radius:6px;padding:.6rem .75rem;box-shadow:0 0 0 1px rgba(235,229,214,.07)}
+.mini b{display:block;font-family:var(--display);font-size:1.15rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini span{font-size:.85rem;color:var(--ash);font-variant-numeric:tabular-nums}
+.mini em{font-style:normal;color:var(--amber);font-weight:600}
+.mini .disc{display:block;font-size:.75rem;color:var(--ember);margin-top:.15rem}
+
+/* Reiter */
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:.25rem;padding:.5rem 0;background:linear-gradient(var(--night) 80%, rgba(18,28,25,0))}
+.tab{border:0;background:var(--basalt);border-radius:6px;padding:.65rem .25rem;font-family:var(--display);font-weight:700;font-size:1.05rem;letter-spacing:.03em;cursor:pointer;color:var(--ash);
+  transition:background .2s,color .2s}
+.tab[aria-selected="true"]{background:var(--amber);color:var(--night)}
+.panel{padding-top:.75rem}
+.card{background:var(--basalt);border-radius:8px;padding:1.1rem;box-shadow:0 0 0 1px rgba(235,229,214,.07);margin-bottom:1rem}
+.step{font-size:.85rem;color:var(--ash);margin:0 0 .5rem;letter-spacing:.02em}
+
+/* Auswahl-Knöpfe */
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:.5rem;margin-bottom:1.1rem}
+.choice{border:0;border-radius:6px;background:var(--stone);padding:.8rem .7rem;text-align:left;cursor:pointer;min-height:3.2rem;
+  box-shadow:inset 0 0 0 1px rgba(235,229,214,.08);transition:background .15s, box-shadow .15s, transform .1s}
+.choice:active{transform:scale(.98)}
+.choice b{display:block;font-family:var(--display);font-size:1.25rem;line-height:1.1}
+.choice small{display:block;color:var(--ash);font-size:.78rem;margin-top:.2rem;line-height:1.3}
+.choice[aria-pressed="true"]{background:rgba(240,138,44,.18);box-shadow:inset 0 0 0 2px var(--amber)}
+.choice:disabled{opacity:.35;cursor:not-allowed}
+
+.summary{min-height:1.5em;margin:.25rem 0 .9rem;font-style:italic;color:var(--bone)}
+.go{width:100%;border:0;border-radius:6px;background:var(--amber);color:var(--night);padding:1rem;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:.03em;cursor:pointer;
+  box-shadow:0 0 2rem rgba(240,138,44,.25);transition:opacity .2s, transform .1s}
+.go:active{transform:scale(.985)}
+.go:disabled{opacity:.3;cursor:not-allowed;box-shadow:none}
+.small-btn{border:0;border-radius:5px;background:var(--stone);padding:.45rem .7rem;font-size:.9rem;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(235,229,214,.1)}
+.small-btn.warn{color:var(--red)}
+.small-btn.armed{background:var(--red);color:var(--night)}
+
+/* Felder */
+.field{display:flex;gap:.5rem;margin-top:.5rem}
+.field input,.field select,select.sel{flex:1;min-width:0;background:var(--night);border:1px solid rgba(235,229,214,.18);border-radius:5px;padding:.6rem .7rem}
+input::placeholder{color:#6f7a73}
+.field button{flex:none}
+.num{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:.5rem}
+.num label{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;color:var(--ash)}
+.num input{background:var(--night);border:1px solid rgba(235,229,214,.18);border-radius:5px;padding:.6rem .7rem}
+details summary{cursor:pointer;color:var(--ash);font-size:.95rem}
+details[open] summary{margin-bottom:.6rem}
+
+/* Kauf */
+.shop-info{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;margin:-.2rem 0 1rem}
+.shop-info b{font-family:var(--display);font-size:1.4rem;color:var(--amber)}
+.disc-note{color:var(--ember);font-size:.85rem}
+.up-row{padding:.8rem 0;border-top:1px solid rgba(235,229,214,.08)}
+.up-row:first-of-type{border-top:0}
+.up-title{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.up-title svg{width:1.15rem;height:1.15rem;fill:none;stroke:var(--amber);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.up-title b{font-family:var(--display);font-size:1.2rem}
+.up-title small{color:var(--ash);font-size:.8rem;margin-left:auto}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.tier-btn{border:0;border-radius:6px;background:var(--stone);padding:.55rem .4rem;cursor:pointer;text-align:center;box-shadow:inset 0 0 0 1px rgba(235,229,214,.08);min-height:3.6rem}
+.tier-btn .r{display:block;font-family:var(--display);font-weight:700;color:var(--amber);font-size:1rem;line-height:1}
+.tier-btn .l{display:block;font-size:.78rem;line-height:1.25;margin-top:.2rem}
+.tier-btn .c{display:block;font-size:.8rem;color:var(--ash);margin-top:.15rem}
+.tier-btn .c s{opacity:.6;margin-right:.25rem}
+.tier-btn.owned{background:rgba(127,195,122,.12);box-shadow:inset 0 0 0 1px rgba(127,195,122,.4)}
+.tier-btn.owned .c{color:#9fd39b}
+.tier-btn[aria-pressed="true"]{background:rgba(240,138,44,.18);box-shadow:inset 0 0 0 2px var(--amber)}
+.tier-btn:disabled:not(.owned){opacity:.35;cursor:not-allowed}
+.tier-btn.owned:disabled{cursor:default}
+
+/* Listen */
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:.6rem;padding:.65rem 0;border-top:1px solid rgba(235,229,214,.08)}
+.list li:first-child{border-top:0}
+.list .grow{flex:1;min-width:0}
+.list .name{font-family:var(--display);font-weight:700;font-size:1.2rem}
+.list select{max-width:10rem}
+.ev-text{display:block}
+.ev-meta{display:block;font-size:.8rem;color:var(--ash)}
+.ev.undone .ev-text{text-decoration:line-through;opacity:.5}
+.empty{color:var(--ash);font-style:italic;margin:.25rem 0}
+
+/* Meldung */
+.toast{position:fixed;left:50%;top:calc(.75rem + env(safe-area-inset-top));transform:translate(-50%,-180%);z-index:20;
+  width:min(100% - 2rem, 30rem);display:flex;align-items:center;gap:1rem;background:#2b3833;border-radius:8px;padding:.85rem 1rem;
+  box-shadow:0 1rem 2.5rem rgba(0,0,0,.5), 0 0 0 1px rgba(235,229,214,.1);transition:transform .35s var(--ease)}
+.toast.show{transform:translate(-50%,0)}
+.toast.bad{background:#4a2420}
+.toast p{margin:0;flex:1;font-size:.95rem}
+.toast button{border:0;background:none;color:var(--amber);font-weight:600;cursor:pointer;padding:.25rem}
+
+/* Anmeldung */
+.login{margin-top:12vh}
+.login p{color:var(--ash)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Admin</h1>
+    <span class="conn" id="conn">verbinde …</span>
+  </header>
+
+  <!-- Anmeldung -->
+  <section class="login hidden" id="login">
+    <div class="card">
+      <h2>Lager betreten</h2>
+      <p>Gib einmal dein Admin-Passwort ein. Dieses Gerät merkt es sich.</p>
+      <form class="field" id="login-form">
+        <input type="password" id="key" autocomplete="current-password" placeholder="Admin-Passwort" required>
+        <button class="go" style="width:auto;padding:.6rem 1.1rem;font-size:1.1rem" type="submit">Weiter</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="hidden" id="noapi">
+    <div class="card">
+      <h2>Noch nicht verbunden</h2>
+      <p class="muted">In der Datei <code>config.js</code> fehlt noch die Web-App-Adresse aus Google Apps Script.</p>
+    </div>
+  </section>
+
+  <main class="hidden" id="app">
+    <div class="board" id="board" aria-label="Aktueller Stand"></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="log">Eintragen</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="shop">Kauf</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="teams">Teams</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="hist">Verlauf</button>
+    </nav>
+
+    <!-- Eintragen -->
+    <section class="panel" data-panel="log">
+      <div class="card">
+        <p class="step">1 · Was ist passiert?</p>
+        <div class="choices" id="ev-type">
+          <button class="choice" type="button" data-art="kill" aria-pressed="false"><b>Kill</b><small>+1 SP · +1 Coin · Opfer +2 Coins</small></button>
+          <button class="choice" type="button" data-art="raid" aria-pressed="false"><b>Raid</b><small>+3 SP · +3 Coins · Opfer +5 Coins</small></button>
+          <button class="choice" type="button" data-art="event" aria-pressed="false"><b>Event-Sieg</b><small>+5 Coins</small></button>
+        </div>
+        <p class="step">2 · Welches Team hat gepunktet?</p>
+        <div class="choices" id="ev-team"></div>
+        <div id="ev-opp-wrap">
+          <p class="step">3 · Gegen welches Team?</p>
+          <div class="choices" id="ev-opp"></div>
+        </div>
+        <p class="summary" id="ev-sum" aria-live="polite"></p>
+        <button class="go" type="button" id="ev-go" disabled>Eintragen</button>
+      </div>
+
+      <details class="card">
+        <summary>Korrektur (nur für Ausnahmen)</summary>
+        <select class="sel" id="co-team" aria-label="Team"></select>
+        <div class="num">
+          <label>Siegpunkte ±<input type="number" inputmode="numeric" id="co-sp" placeholder="0"></label>
+          <label>Coins ±<input type="number" inputmode="numeric" id="co-coins" placeholder="0"></label>
+        </div>
+        <div class="field"><input id="co-note" maxlength="80" placeholder="Grund (z. B. Absprache)"></div>
+        <button class="go" type="button" id="co-go" style="margin-top:.75rem;font-size:1.15rem;padding:.75rem">Korrektur eintragen</button>
+      </details>
+    </section>
+
+    <!-- Kauf -->
+    <section class="panel hidden" data-panel="shop">
+      <div class="card">
+        <p class="step">1 · Welches Team kauft?</p>
+        <div class="choices" id="sh-team"></div>
+        <div id="sh-body" class="hidden">
+          <div class="shop-info"><span id="sh-coins"></span><span class="disc-note" id="sh-disc"></span></div>
+          <p class="step">2 · Upgrade und Stufe wählen</p>
+          <div id="sh-list"></div>
+          <p class="summary" id="sh-sum" aria-live="polite"></p>
+          <button class="go" type="button" id="sh-go" disabled>Kauf eintragen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Teams -->
+    <section class="panel hidden" data-panel="teams">
+      <div class="card">
+        <h2>Teams</h2>
+        <ul class="list" id="team-list"></ul>
+        <form class="field" id="team-add">
+          <input id="team-name" maxlength="30" placeholder="Neues Team, z. B. Team Glut" required>
+          <button class="small-btn" type="submit">Anlegen</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Spieler</h2>
+        <ul class="list" id="player-list"></ul>
+        <form class="field" id="player-add">
+          <input id="player-name" maxlength="24" placeholder="Spieler von Hand hinzufügen" required>
+          <button class="small-btn" type="submit">Hinzufügen</button>
+        </form>
+      </div>
+      <p class="muted" style="font-size:.85rem;text-align:center"><a href="#" id="logout" style="color:inherit">Auf diesem Gerät abmelden</a></p>
+    </section>
+
+    <!-- Verlauf -->
+    <section class="panel hidden" data-panel="hist">
+      <div class="card">
+        <h2>Verlauf</h2>
+        <ul class="list" id="hist-list"></ul>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><p id="toast-text"></p><button type="button" id="toast-btn" class="hidden"></button></div>
+
+<script>
+(() => {
+  const API = (window.PRIMAL_API || '').trim();
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ROMAN = ['I', 'II', 'III'];
+  const ICONS = {
+    flyer: '<svg viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg>',
+    safe: '<svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+    defense: '<svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></svg>',
+    item: '<svg viewBox="0 0 24 24"><path d="M3 7.5h16.5l1.5 1.5v2.5h-7l-1.2 2.5H10l-1.3 5H5l1.6-6.5H3z"/><path d="M10 13.5c-.6-.2-1-.8-1-1.5"/><path d="M19 7.5V6"/></svg>',
+    res: '<svg viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v9l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v9"/></svg>',
+  };
+
+  let key = '';
+  try { key = localStorage.getItem('primal-admin-key') || ''; } catch (e) {}
+  let S = null, busy = false;
+
+  /* ---------- Verbindung ---------- */
+  async function getState() {
+    const r = await fetch(API + (API.includes('?') ? '&' : '?') + 't=' + Date.now());
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Fehler');
+    return d;
+  }
+  async function post(payload) {
+    const r = await fetch(API, { method: 'POST', body: JSON.stringify(Object.assign({ key }, payload)) });
+    const d = await r.json();
+    if (!d.ok) throw new Error(d.error || 'Fehler');
+    return d;
+  }
+  function setConn(ok, text) { const c = $('#conn'); c.className = 'conn ' + (ok ? 'ok' : 'err'); c.textContent = text; }
+
+  async function act(payload, okText, undoable) {
+    if (busy) return;
+    busy = true; document.body.style.cursor = 'progress';
+    disableAll(true);
+    try {
+      const d = await post(payload);
+      S = d; render(); setConn(true, 'verbunden');
+      if (okText) toast(okText, undoable && d.eventId ? { label: 'Rückgängig', fn: () => act({ action: 'undo', id: d.eventId }, 'Storniert.') } : null);
+      return d;
+    } catch (e) {
+      toast(e instanceof Error && e.name === 'Error' ? e.message : 'Keine Verbindung. Bitte nochmal versuchen.', null, true);
+      if (/Passwort/.test(e.message)) { logout(); }
+    } finally {
+      busy = false; document.body.style.cursor = ''; disableAll(false); render();
+    }
+  }
+  function disableAll(on) { document.querySelectorAll('#app button, #app input, #app select').forEach(el => { if (on) el.dataset.wasDisabled = el.disabled; el.disabled = on ? true : el.dataset.wasDisabled === 'true'; }); }
+
+  let toastTimer;
+  function toast(text, action, bad) {
+    const t = $('#toast'), b = $('#toast-btn');
+    $('#toast-text').textContent = text;
+    t.classList.toggle('bad', !!bad);
+    b.classList.toggle('hidden', !action);
+    b.onclick = action ? () => { t.classList.remove('show'); action.fn(); } : null;
+    if (action) b.textContent = action.label;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), action ? 8000 : 4000);
+  }
+
+  /* ---------- Hilfen ---------- */
+  const team = id => S.teams.find(t => t.id === id);
+  const tname = id => (team(id) || { name: 'gelöschtes Team' }).name;
+  const upg = id => S.upgrades.find(u => u.id === id);
+  const time = ms => new Date(ms).toLocaleString('de-AT', { weekday: 'short', hour: '2-digit', minute: '2-digit' });
+  function price(u, stufe, t) { const b = u.tiers[stufe - 1].cost; return t.discount ? Math.ceil(b / 2) : b; }
+  function eventText(e) {
+    const a = esc(tname(e.team)), b = esc(tname(e.gegner));
+    switch (e.art) {
+      case 'kill': return `${a} erlegt einen Spieler von ${b}`;
+      case 'raid': return `${a} raidet die Base von ${b}`;
+      case 'event': return `${a} gewinnt ein Event`;
+      case 'kauf': { const u = upg(e.upgrade); return `${a} kauft ${esc(u ? u.name : e.upgrade)} ${ROMAN[e.stufe - 1] || ''} (${e.kosten} Coins)`; }
+      case 'korrektur': return `Korrektur ${a}: ${e.sp >= 0 ? '+' : ''}${e.sp} SP, ${e.coins >= 0 ? '+' : ''}${e.coins} Coins${e.notiz ? ' · ' + esc(e.notiz) : ''}`;
+    }
+    return esc(e.art);
+  }
+  function teamChoices(el, selected, exclude, onPick) {
+    if (!S.teams.length) { el.innerHTML = '<p class="empty">Lege zuerst unter „Teams“ ein Team an.</p>'; return; }
+    el.innerHTML = S.teams.map(t => `<button class="choice" type="button" data-id="${t.id}" aria-pressed="${t.id === selected}" ${t.id === exclude ? 'disabled' : ''}><b>${esc(t.name)}</b><small>${t.sp} SP · ${t.coins} Coins</small></button>`).join('');
+    el.querySelectorAll('button').forEach(b => b.onclick = () => onPick(b.dataset.id));
+  }
+
+  /* ---------- Darstellung ---------- */
+  const ui = { art: '', team: '', opp: '', shopTeam: '', shopPick: null, tab: 'log' };
+
+  function render() {
+    if (!S) return;
+    // Stand
+    const sorted = [...S.teams].sort((a, b) => b.sp - a.sp);
+    $('#board').innerHTML = sorted.length ? sorted.map(t => `<div class="mini"><b>${esc(t.name)}</b><span><em>${t.sp}</em> SP · <em>${t.coins}</em> Coins</span>${t.discount ? '<span class="disc">§ 4: halber Preis</span>' : ''}</div>`).join('')
+      : '<div class="mini"><b>Noch keine Teams</b><span>unter „Teams“ anlegen</span></div>';
+
+    // Eintragen
+    if (ui.team && !team(ui.team)) ui.team = '';
+    if (ui.opp && !team(ui.opp)) ui.opp = '';
+    document.querySelectorAll('#ev-type .choice').forEach(b => b.setAttribute('aria-pressed', b.dataset.art === ui.art));
+    teamChoices($('#ev-team'), ui.team, '', id => { ui.team = id; if (ui.opp === id) ui.opp = ''; render(); });
+    const needOpp = ui.art !== 'event';
+    $('#ev-opp-wrap').classList.toggle('hidden', !needOpp);
+    teamChoices($('#ev-opp'), ui.opp, ui.team, id => { ui.opp = id; render(); });
+    const ready = ui.art && ui.team && (!needOpp || ui.opp);
+    $('#ev-go').disabled = !ready;
+    $('#ev-sum').textContent = ready ? eventText({ art: ui.art, team: ui.team, gegner: ui.opp }).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'") + '.' : '';
+
+    // Korrektur
+    const cs = $('#co-team'), cv = cs.value;
+    cs.innerHTML = '<option value="">Team wählen</option>' + S.teams.map(t => `<option value="${t.id}">${esc(t.name)}</option>`).join('');
+    cs.value = team(cv) ? cv : '';
+
+    // Kauf
+    if (ui.shopTeam && !team(ui.shopTeam)) ui.shopTeam = '';
+    teamChoices($('#sh-team'), ui.shopTeam, '', id => { ui.shopTeam = id; ui.shopPick = null; render(); });
+    const st = team(ui.shopTeam);
+    $('#sh-body').classList.toggle('hidden', !st);
+    if (st) {
+      $('#sh-coins').innerHTML = `Guthaben: <b>${st.coins}</b> Coins`;
+      $('#sh-disc').textContent = st.discount ? '§ 4 aktiv: alles zum halben Preis' : '';
+      $('#sh-list').innerHTML = S.upgrades.map(u => {
+        const cur = u.seq ? st.tiers[u.id] : 0;
+        const tiers = u.tiers.map((tr, i) => {
+          const s = i + 1, p = price(u, s, st);
+          let state = '', disabled = false, cLine = `${st.discount ? `<s>${tr.cost}</s>` : ''}${p} Coin${p === 1 ? '' : 's'}`;
+          if (u.seq && s <= cur) { state = 'owned'; disabled = true; cLine = 'freigeschaltet'; }
+          else if (u.seq && s > cur + 1) { disabled = true; cLine = 'erst Stufe ' + ROMAN[s - 2]; }
+          else if (st.coins < p) { disabled = true; }
+          const picked = ui.shopPick && ui.shopPick.u === u.id && ui.shopPick.s === s;
+          return `<button type="button" class="tier-btn ${state}" data-u="${u.id}" data-s="${s}" aria-pressed="${!!picked}" ${disabled ? 'disabled' : ''}><span class="r">${ROMAN[i]}</span><span class="l">${esc(tr.label)}</span><span class="c">${cLine}</span></button>`;
+        }).join('');
+        const count = u.seq ? '' : (st.once[u.id] || []).reduce((a, b) => a + b, 0);
+        return `<div class="up-row"><div class="up-title">${ICONS[u.id] || ''}<b>${esc(u.name)}</b><small>${u.seq ? 'Stufen nacheinander' : 'beliebig oft' + (count ? ' · bisher ' + count + '×' : '')}</small></div><div class="tiers">${tiers}</div></div>`;
+      }).join('');
+      $('#sh-list').querySelectorAll('.tier-btn').forEach(b => b.onclick = () => { ui.shopPick = { u: b.dataset.u, s: +b.dataset.s }; render(); });
+      const pk = ui.shopPick, pu = pk && upg(pk.u);
+      const pickOk = pk && pu && !(pu.seq && pk.s !== st.tiers[pu.id] + 1) && st.coins >= price(pu, pk.s, st);
+      if (pk && !pickOk) ui.shopPick = null;
+      $('#sh-go').disabled = !pickOk;
+      $('#sh-sum').textContent = pickOk ? `${st.name} kauft ${pu.name} ${ROMAN[pk.s - 1]} für ${price(pu, pk.s, st)} Coins.` : '';
+    }
+
+    // Teams
+    $('#team-list').innerHTML = S.teams.length ? S.teams.map(t => `<li><span class="grow"><span class="name">${esc(t.name)}</span><br><span class="muted" style="font-size:.85rem">${t.players.length ? esc(t.players.join(', ')) : 'noch niemand'}</span></span>
+      <button class="small-btn" type="button" data-rename="${t.id}">Umbenennen</button><button class="small-btn warn" type="button" data-del="${t.id}">Löschen</button></li>`).join('') : '<li class="empty">Noch keine Teams.</li>';
+    $('#player-list').innerHTML = S.players.length ? S.players.map(p => `<li><span class="grow name">${esc(p.name)}</span>
+      <select class="sel" data-assign="${p.id}" aria-label="Team für ${esc(p.name)}"><option value="">ohne Team</option>${S.teams.map(t => `<option value="${t.id}" ${t.id === p.team ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}</select>
+      <button class="small-btn warn" type="button" data-rm="${p.id}" aria-label="${esc(p.name)} entfernen">✕</button></li>`).join('') : '<li class="empty">Noch hat sich niemand angemeldet.</li>';
+    $('#team-list').querySelectorAll('[data-rename]').forEach(b => b.onclick = () => renameTeam(b.dataset.rename, b));
+    $('#team-list').querySelectorAll('[data-del]').forEach(b => b.onclick = () => armed(b, () => act({ action: 'teamDelete', id: b.dataset.del }, 'Team gelöscht.')));
+    $('#player-list').querySelectorAll('[data-assign]').forEach(s => s.onchange = () => act({ action: 'assign', player: s.dataset.assign, team: s.value }, 'Gespeichert.'));
+    $('#player-list').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => armed(b, () => act({ action: 'playerRemove', player: b.dataset.rm }, 'Spieler entfernt.')));
+
+    // Verlauf
+    $('#hist-list').innerHTML = S.events.length ? S.events.slice(0, 60).map(e => `<li class="ev ${e.storniert ? 'undone' : ''}"><span class="grow"><span class="ev-text">${eventText(e)}</span><span class="ev-meta">${time(e.zeit)}${e.storniert ? ' · storniert' : ''}</span></span>
+      <button class="small-btn ${e.storniert ? '' : 'warn'}" type="button" data-undo="${e.id}" data-restore="${e.storniert ? 1 : ''}">${e.storniert ? 'Wiederherstellen' : 'Stornieren'}</button></li>`).join('') : '<li class="empty">Noch keine Einträge.</li>';
+    $('#hist-list').querySelectorAll('[data-undo]').forEach(b => b.onclick = () => act({ action: 'undo', id: b.dataset.undo, restore: !!b.dataset.restore }, b.dataset.restore ? 'Wiederhergestellt.' : 'Storniert.'));
+  }
+
+  // Zweimal tippen zum Bestätigen (statt Pop-up)
+  function armed(btn, fn) {
+    if (btn.classList.contains('armed')) { fn(); return; }
+    const old = btn.textContent;
+    btn.classList.add('armed'); btn.textContent = 'Sicher?';
+    setTimeout(() => { btn.classList.remove('armed'); btn.textContent = old; }, 3000);
+  }
+  function renameTeam(id, btn) {
+    const li = btn.closest('li'), t = team(id);
+    li.innerHTML = `<form class="field grow" style="margin:0"><input value="${esc(t.name)}" maxlength="30" required><button class="small-btn" type="submit">Speichern</button></form>`;
+    const f = li.querySelector('form'), inp = f.querySelector('input');
+    inp.focus(); inp.select();
+    f.onsubmit = ev => { ev.preventDefault(); act({ action: 'teamRename', id, name: inp.value }, 'Umbenannt.'); };
+  }
+
+  /* ---------- Bedienung ---------- */
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+    ui.tab = b.dataset.tab;
+    document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === b));
+    document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== ui.tab));
+  });
+  document.querySelectorAll('#ev-type .choice').forEach(b => b.onclick = () => { ui.art = b.dataset.art; render(); });
+  $('#ev-go').onclick = async () => {
+    const d = await act({ action: 'event', art: ui.art, team: ui.team, gegner: ui.art === 'event' ? '' : ui.opp }, 'Eingetragen.', true);
+    if (d) { ui.team = ''; ui.opp = ''; render(); }
+  };
+  $('#sh-go').onclick = async () => {
+    const pk = ui.shopPick;
+    const d = await act({ action: 'buy', team: ui.shopTeam, upgrade: pk.u, stufe: pk.s }, 'Kauf eingetragen.', true);
+    if (d) { ui.shopPick = null; render(); }
+  };
+  $('#co-go').onclick = async () => {
+    const d = await act({ action: 'correct', team: $('#co-team').value, sp: $('#co-sp').value, coins: $('#co-coins').value, notiz: $('#co-note').value }, 'Korrektur eingetragen.', true);
+    if (d) { $('#co-sp').value = ''; $('#co-coins').value = ''; $('#co-note').value = ''; }
+  };
+  $('#team-add').onsubmit = async e => { e.preventDefault(); const d = await act({ action: 'teamAdd', name: $('#team-name').value }, 'Team angelegt.'); if (d) $('#team-name').value = ''; };
+  $('#player-add').onsubmit = async e => { e.preventDefault(); const d = await act({ action: 'playerAdd', name: $('#player-name').value }, 'Spieler hinzugefügt.'); if (d) $('#player-name').value = ''; };
+  $('#logout').onclick = e => { e.preventDefault(); logout(); };
+
+  function logout() {
+    key = ''; try { localStorage.removeItem('primal-admin-key'); } catch (e) {}
+    $('#app').classList.add('hidden'); $('#login').classList.remove('hidden');
+  }
+  $('#login-form').onsubmit = async e => {
+    e.preventDefault();
+    key = $('#key').value.trim();
+    try {
+      S = await post({ action: 'login' });
+      try { localStorage.setItem('primal-admin-key', key); } catch (x) {}
+      $('#key').value = '';
+      start();
+    } catch (err) { toast(err.name === 'Error' ? err.message : 'Keine Verbindung.', null, true); key = ''; }
+  };
+
+  function start() {
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+    setConn(true, 'verbunden'); render();
+  }
+  async function refresh() {
+    if (busy || !key || document.hidden) return;
+    try { S = await getState(); setConn(true, 'verbunden'); render(); }
+    catch (e) { setConn(false, 'keine Verbindung'); }
+  }
+
+  /* ---------- Start ---------- */
+  if (!API) { $('#noapi').classList.remove('hidden'); setConn(false, 'nicht eingerichtet'); return; }
+  if (!key) { $('#login').classList.remove('hidden'); setConn(true, 'bereit'); return; }
+  getState().then(d => { S = d; start(); }).catch(() => { setConn(false, 'keine Verbindung'); $('#login').classList.remove('hidden'); });
+  setInterval(refresh, 30000);
+  document.addEventListener('visibilitychange', refresh);
+})();
+</script>
+</body>
+</html>
