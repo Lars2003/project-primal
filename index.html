@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Project Primal</title>
-<meta name="description" content="19.–21. Dezember 2026. Vier bis sechs Überlebende. Eine Insel.">
+<meta name="description" content="19.–21. Dezember 2026. 4–6 Spieler. Eine Insel.">
 <meta name="theme-color" content="#121c19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -305,6 +305,39 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
   .finale.roar .ask,.finale.roar .answer{opacity:1;transform:none;animation:none!important}
   .intro .s{opacity:1!important}
 }
+/* ===== Korrekturen 7.12.: iPhone/Safari ===== */
+/* 1 · Titel: Safari blendet Verlaufs-Text aus, wenn die Zeilen darin animiert sind.
+      Deshalb sitzt der Verlauf jetzt direkt auf der Zeile statt auf der ganzen Überschrift. */
+.title{background:none;-webkit-background-clip:border-box;background-clip:border-box;
+  color:var(--bone);-webkit-text-fill-color:currentColor;filter:none}
+.title span{filter:drop-shadow(0 .06em .18em rgba(0,0,0,.6))}
+.title span:last-child{
+  background:linear-gradient(to top, var(--ember) 0%, var(--amber) 28%, var(--bone) 84%, var(--bone) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* 2 · Karten: Safari zeigt Teile der Vorderseite gespiegelt durch die Rückseite.
+      Jetzt wird die jeweils abgewandte Seite in der Mitte der Drehung komplett ausgeblendet. */
+.front{-webkit-transform:rotateY(0deg);transform:rotateY(0deg)}
+.front-label,.front .media{-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face{transition:visibility 0s .45s}
+.back{visibility:hidden}
+.map.flipped .front{visibility:hidden}
+.map.flipped .back{visibility:visible}
+
+/* 3 · Finale: „Bist du bereit?“ steht genau in der Bildmitte, der Button hängt darunter. */
+.finale-copy{display:grid;grid-template-rows:1fr auto 1fr;justify-items:center;justify-content:stretch;
+  padding:0 clamp(1.25rem,5vw,4.5rem)}
+.finale-copy .ask{grid-row:2}
+.finale-copy .answer{grid-row:3;align-self:start}
+.finale .shade{background:
+  radial-gradient(55% 32% at 50% 52%, rgba(14,20,18,.55), rgba(14,20,18,0) 100%),
+  linear-gradient(to bottom, var(--night) 0%, rgba(18,28,25,0) 22%),
+  linear-gradient(to top, rgba(18,28,25,.9) 0%, rgba(18,28,25,0) 30%)}
+
+@media (prefers-reduced-motion:reduce){
+  .face{transition:none}
+  .map.flipped .front{visibility:hidden}
+}
 </style>
 </head>
 <body>
@@ -349,7 +382,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
   <canvas class="embers" aria-hidden="true"></canvas>
   <div class="hero-copy" data-speed="-0.12">
     <h1 class="title"><span>Project</span><span>Primal</span></h1>
-    <p class="hero-date"><b>19.–21. Dezember 2026</b>&ensp;Vier bis sechs Überlebende</p>
+    <p class="hero-date"><b>19.–21. Dezember 2026</b>&ensp;4–6 Spieler</p>
   </div>
   <div class="cue" aria-hidden="true"></div>
 </header>
@@ -501,7 +534,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
             <tr><th scope="row">Event gewinnen</th><td class="tbd">folgt</td></tr>
           </tbody>
         </table>
-        <p class="cur-note">Wer verliert, bekommt Coins. So kann jedes Team zurückschlagen.</p>
+        <p class="cur-note">Wer verliert, bekommt Coins, damit das Spiel bis zum Ende spannend bleibt.</p>
       </article>
     </div>
 
@@ -512,8 +545,9 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
           <li><b>Flugsaurier</b> sind zu Beginn verboten. Freischalten nur über den Marktplatz.</li>
           <li><b>Nur ein Teil der Map</b> ist zugänglich.</li>
           <li><b>Höchstens zwei Turrets</b> pro Team, <b>Heavy-Turrets</b> sind verboten. Mehr nur über den Marktplatz.</li>
+          <li><b>Kleine Bärenfallen</b> sind verboten.</li>
         </ul></div></li>
-      <li><span class="n">§ 2</span><div><h3>Raids und Beute</h3><p>Ein Raid gilt als erfolgreich, sobald die Smithy des gegnerischen Teams zerstört ist. Danach sucht sich das Raider-Team fünf Items oder Ressourcen aus. Wer „Metall“ wählt, bekommt das gesamte Metall der Base.</p></div></li>
+      <li><span class="n">§ 2</span><div><h3>Raids und Beute</h3><p>Ein Raid gilt als erfolgreich, sobald die Smithy des gegnerischen Teams zerstört ist. Danach sucht sich das Raider-Team fünf Items oder Ressourcen aus. Wer z.&nbsp;B. „Metall“ wählt, bekommt das gesamte Metall der Base.</p></div></li>
       <li><span class="n">§ 3</span><div><h3>Events</h3><p>In regelmäßigen Abständen und nach Absprache, etwa ein Deathmatch oder eine Phase ohne Grenzen. Der Sieg bringt Coins.</p></div></li>
       <li><span class="n">§ 4</span><div><h3>Aufholregel</h3><p>Wer 10 Siegpunkte hinter dem Erstplatzierten liegt, kauft am Marktplatz zum halben Preis.</p></div></li>
     </ol>
@@ -534,7 +568,7 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
         <tbody>
           <tr class="group"><th colspan="4" scope="colgroup">Dauerhafte Freischaltungen <span class="rule">· Stufen nur nacheinander kaufbar</span></th></tr>
           <tr>
-            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 14c4-1 7-4 10-9 1 4 4 7 10 8-4 1-7 2-10 6-3-3-6-4-10-5z"/></svg></span><span class="up-name">Flugsaurier-Erlaubnis</span><span class="up-desc">Dein Team darf Flugsaurier zähmen und reiten.</span></div></th>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span><span class="up-name">Flugsaurier-Erlaubnis</span><span class="up-desc">Dein Team darf Flugsaurier zähmen und reiten.</span></div></th>
             <td data-tier="Stufe I"><span class="v">1 Flugsaurier</span><span class="cost">4 Coins</span></td><td data-tier="Stufe II"><span class="v">2 Flugsaurier</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Unbegrenzt</span><span class="cost">3 Coins</span></td>
           </tr>
           <tr>
@@ -542,12 +576,12 @@ footer{padding:2.5rem 0 3rem;color:var(--ash);font-size:.9rem}
             <td data-tier="Stufe I"><span class="v">2 Items</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">4 Items</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">6 Items</span><span class="cost">2 Coins</span></td>
           </tr>
           <tr>
-            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V9h12v12M4 9h16M9 9V4h6v5M10 21v-5h4v5"/></svg></span><span class="up-name">Verstärkte Verteidigung</span><span class="up-desc">Mehr Turrets für die eigene Base.</span></div></th>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></svg></span><span class="up-name">Verstärkte Verteidigung</span><span class="up-desc">Mehr Turrets für die eigene Base.</span></div></th>
             <td data-tier="Stufe I"><span class="v">+1 Turret</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">+3 Turrets</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">+1 Heavy-Turret</span><span class="extra">zusätzlich</span><span class="cost">4 Coins</span></td>
           </tr>
           <tr class="group"><th colspan="4" scope="colgroup">Einmalige Käufe <span class="rule">· beliebige Stufe, beliebig oft</span></th></tr>
           <tr>
-            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M12 21L8 9l4-6 4 6z"/></svg></span><span class="up-name">Wunsch-Item</span><span class="up-desc">Ein Item nach Wahl, etwa bessere Werkzeuge oder Waffen.</span></div></th>
+            <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7.5h16.5l1.5 1.5v2.5h-7l-1.2 2.5H10l-1.3 5H5l1.6-6.5H3z"/><path d="M10 13.5c-.6-.2-1-.8-1-1.5"/><path d="M19 7.5V6"/></svg></span><span class="up-name">Wunsch-Item</span><span class="up-desc">Ein Item nach Wahl, etwa bessere Werkzeuge oder Waffen.</span></div></th>
             <td data-tier="Stufe I"><span class="v">Qualität 4</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">Qualität 7</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Blueprint, Qualität 10</span><span class="cost">5 Coins</span></td>
           </tr>
           <tr>
