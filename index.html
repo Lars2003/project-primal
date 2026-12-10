@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Project Primal</title>
-<meta name="description" content="19.–21. Dezember 2026. 4–6 Spieler. Eine Insel.">
+<meta name="description" content="18.–20. Dezember 2026. 4–6 Spieler. Ragnarok.">
 <meta name="theme-color" content="#121c19">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -402,6 +402,15 @@ footer{padding-right:4.5rem}
 .sound[aria-pressed="false"] .mute{display:inline}
 .sound.playing .wave{animation:wv 2.6s ease-in-out infinite}
 @keyframes wv{50%{opacity:.4}}
+/* ===== Map entschieden 11.12.: Ragnarok gewählt, The Island verworfen ===== */
+.pending.decided strong{color:var(--amber);font-weight:600}
+.map.rejected{filter:grayscale(1) brightness(.55) drop-shadow(0 2.2rem 2.4rem rgba(0,0,0,.6));opacity:.75;animation:none}
+.map.rejected h3{text-decoration:line-through;text-decoration-color:var(--ember);text-decoration-thickness:.08em}
+.map.chosen .face{box-shadow:0 0 0 1px rgba(240,138,44,.55), 0 0 2.5rem rgba(240,138,44,.25)}
+.stamp{display:inline-block;margin-bottom:.6rem;padding:.25rem .6rem;border:1px solid currentColor;border-radius:2px;
+  font-family:var(--display);font-weight:700;font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.map.rejected .stamp{color:var(--ash)}
+.map.chosen .stamp{color:var(--amber)}
 </style>
 </head>
 <body>
@@ -446,7 +455,7 @@ footer{padding-right:4.5rem}
   <canvas class="embers" aria-hidden="true"></canvas>
   <div class="hero-copy" data-speed="-0.12">
     <h1 class="title"><span>Project</span><span>Primal</span></h1>
-    <p class="hero-date"><b>19.–21. Dezember 2026</b>&ensp;4–6 Spieler</p>
+    <p class="hero-date"><b>18.–20. Dezember 2026</b>&ensp;4–6 Spieler</p>
   </div>
   <div class="cue" aria-hidden="true"></div>
 </header>
@@ -465,7 +474,7 @@ footer{padding-right:4.5rem}
       </dl>
     </div>
     <p class="status" id="clock-status" hidden></p>
-    <p class="when">Es beginnt am <strong>Samstag, 19. Dezember, um 12 Uhr mittags</strong>. Zurück kommt, wer bis Montag, den 21., durchhält.</p>
+    <p class="when">Es beginnt am <strong>Freitag, 18. Dezember, um 19 Uhr</strong>. Zurück kommt, wer bis Sonntagabend durchhält.</p>
   </div>
 </section>
 
@@ -474,7 +483,7 @@ footer{padding-right:4.5rem}
   <div class="wrap">
     <p class="s">Wir erwachen an einem fremden Strand, mit nichts als bloßen Händen und einem Stein im Arm, den niemand erklären kann.</p>
     <p class="s">Um uns herum eine Welt, in der Kreaturen herrschen, die seit Millionen Jahren ausgestorben sein sollten, und jede Nacht könnte die letzte sein.</p>
-    <p class="s">Drei Tage lang zähmen, bauen, jagen und kämpfen wir uns von ganz unten an die Spitze der Nahrungskette.</p>
+    <p class="s">Ein Wochenende lang zähmen, bauen, jagen und kämpfen wir uns von ganz unten an die Spitze der Nahrungskette.</p>
     <p class="s">Wer am Ende noch steht, <em>darf davon erzählen.</em></p>
   </div>
 </section>
@@ -484,11 +493,11 @@ footer{padding-right:4.5rem}
   <div class="wrap">
     <div class="maps-head">
       <h2 id="maps-h">Welche Welt erwartet uns?</h2>
-      <p class="pending">Die Entscheidung fällt noch.</p>
+      <p class="pending decided"><span>Die Entscheidung ist gefallen: <strong>Ragnarok</strong>.</span></p>
     </div>
     <p id="flip-hint" class="visually-hidden">Karte umdrehen, um Größe, Schwierigkeit und Beschreibung zu sehen.</p>
     <div class="duel">
-      <article class="map island">
+      <article class="map island rejected">
         <div class="card">
           <div class="face front">
             <div class="media">
@@ -502,6 +511,7 @@ footer{padding-right:4.5rem}
               <img class="plate" src="images/map-island.jpg" alt="Grüne Insel mit Wiesen, dichtem Dschungel und Küste, ein Stegosaurus grast." loading="lazy">
             </div>
             <div class="front-label">
+              <span class="stamp">Verworfen</span>
               <h3 id="m1">The Island</h3>
               <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>Antippen für Details</span>
             </div>
@@ -522,7 +532,7 @@ footer{padding-right:4.5rem}
 
       <span class="or" aria-hidden="true">oder</span>
 
-      <article class="map ragnarok right">
+      <article class="map ragnarok right chosen">
         <div class="card">
           <div class="face front">
             <div class="media">
@@ -540,6 +550,7 @@ footer{padding-right:4.5rem}
               <img class="plate" src="images/map-ragnarok.jpg" alt="Tiefe Schlucht mit Fluss, steilen Klippen und rauchendem Vulkan, in der Ferne ein Drache." loading="lazy">
             </div>
             <div class="front-label">
+              <span class="stamp">Gewählt</span>
               <h3 id="m2">Ragnarok</h3>
               <span class="hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7M20 4v4.7h-4.7M20 12a8 8 0 0 1-13.7 5.6L4 15.3M4 20v-4.7h4.7"/></svg>Antippen für Details</span>
             </div>
@@ -565,7 +576,7 @@ footer{padding-right:4.5rem}
 <section class="rules" aria-labelledby="rules-h">
   <div class="wrap">
     <h2 id="rules-h">Das Regelwerk</h2>
-    <p class="goal">Drei Tage, ein Ziel: Am Ende gewinnt das Team mit den <strong>meisten Siegpunkten</strong>.</p>
+    <p class="goal">Ein Wochenende, ein Ziel: Am Ende gewinnt das Team mit den <strong>meisten Siegpunkten</strong>.</p>
 
     <div class="currencies">
       <article class="cur cur-vp" aria-labelledby="vp-h">
@@ -612,7 +623,7 @@ footer{padding-right:4.5rem}
           <li><b>Kleine Bärenfallen</b> sind verboten.</li>
         </ul></div></li>
       <li><span class="n">§ 2</span><div><h3>Raids und Beute</h3><p>Ein Raid gilt als erfolgreich, sobald die Smithy des gegnerischen Teams zerstört ist. Danach sucht sich das Raider-Team fünf Items oder Ressourcen aus. Wer z.&nbsp;B. „Metall“ wählt, bekommt das gesamte Metall der Base.</p></div></li>
-      <li><span class="n">§ 3</span><div><h3>Events</h3><p>In regelmäßigen Abständen und nach Absprache, etwa ein Deathmatch oder eine Phase ohne Grenzen. Der Sieg bringt Coins.</p></div></li>
+      <li><span class="n">§ 3</span><div><h3>Events</h3><p>In regelmäßigen Abständen und nach Absprache, etwa ein Deathmatch, eine Phase ohne Grenzen oder <b>Kill the Captain</b>. Der Sieg bringt Coins.</p></div></li>
       <li><span class="n">§ 4</span><div><h3>Aufholregel</h3><p>Wer 10 Siegpunkte hinter dem Erstplatzierten liegt, kauft am Marktplatz zum halben Preis.</p></div></li>
     </ol>
 
@@ -633,7 +644,7 @@ footer{padding-right:4.5rem}
           <tr class="group"><th colspan="4" scope="colgroup">Dauerhafte Freischaltungen <span class="rule">· Stufen nur nacheinander kaufbar</span></th></tr>
           <tr>
             <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 7h.01"/><path d="M3.4 18H12a8 8 0 0 0 8-8V7a4 4 0 0 0-7.28-2.3L2 20"/><path d="m20 7 2 .5-2 .5"/><path d="M10 18v3"/><path d="M14 17.75V21"/><path d="M7 18a6 6 0 0 0 3.84-10.61"/></svg></span><span class="up-name">Flugsaurier-Erlaubnis</span><span class="up-desc">Dein Team darf Flugsaurier zähmen und reiten.</span></div></th>
-            <td data-tier="Stufe I"><span class="v">1 Flugsaurier</span><span class="cost">4 Coins</span></td><td data-tier="Stufe II"><span class="v">2 Flugsaurier</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Unbegrenzt</span><span class="cost">3 Coins</span></td>
+            <td data-tier="Stufe I"><span class="v">1 Flugsaurier</span><span class="cost">5 Coins</span></td><td data-tier="Stufe II"><span class="v">2 Flugsaurier</span><span class="cost">3 Coins</span></td><td data-tier="Stufe III"><span class="v">Unbegrenzt</span><span class="cost">3 Coins</span></td>
           </tr>
           <tr>
             <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="up-name">Item-Safe</span><span class="up-desc">Geschützte Inventarplätze, die bei einem Tod nicht gestohlen werden können.</span></div></th>
@@ -641,7 +652,7 @@ footer{padding-right:4.5rem}
           </tr>
           <tr>
             <th scope="row"><div class="up"><span class="up-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3z"/><path d="M3 9.7h18M3 14.3h18M9 5v4.7M15 5v4.7M6 9.7v4.6M12 9.7v4.6M18 9.7v4.6M9 14.3V19M15 14.3V19"/></svg></span><span class="up-name">Verstärkte Verteidigung</span><span class="up-desc">Mehr Turrets für die eigene Base.</span></div></th>
-            <td data-tier="Stufe I"><span class="v">+1 Turret</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">+3 Turrets</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">+1 Heavy-Turret</span><span class="extra">zusätzlich</span><span class="cost">4 Coins</span></td>
+            <td data-tier="Stufe I"><span class="v">+1 Turret</span><span class="cost">2 Coins</span></td><td data-tier="Stufe II"><span class="v">+2 Turrets</span><span class="cost">2 Coins</span></td><td data-tier="Stufe III"><span class="v">+1 Heavy-Turret</span><span class="extra">zusätzlich</span><span class="cost">4 Coins</span></td>
           </tr>
           <tr class="group"><th colspan="4" scope="colgroup">Einmalige Käufe <span class="rule">· beliebige Stufe, beliebig oft</span></th></tr>
           <tr>
@@ -726,7 +737,7 @@ footer{padding-right:4.5rem}
 </button>
 
 <footer>
-  <div class="wrap">Project Primal. 19. bis 21. Dezember 2026. Ein privates Wochenende unter Freunden, kein offizielles Ark-Angebot.</div>
+  <div class="wrap">Project Primal. 18. bis 20. Dezember 2026. Ein privates Wochenende unter Freunden, kein offizielles Ark-Angebot.</div>
 </footer>
 
 <script>
@@ -753,8 +764,8 @@ footer{padding-right:4.5rem}
   });
 
   /* ---- Countdown ---- */
-  const start = new Date('2026-12-19T12:00:00+01:00').getTime();
-  const end = new Date('2026-12-21T23:59:59+01:00').getTime();
+  const start = new Date('2026-12-18T19:00:00+01:00').getTime();
+  const end = new Date('2026-12-20T23:59:59+01:00').getTime();
   const els = {}; document.querySelectorAll('.clock dd').forEach(d => els[d.dataset.u] = d);
   const live = document.getElementById('clock-live'), status = document.getElementById('clock-status');
   const pad = n => String(n).padStart(2, '0');
@@ -885,7 +896,7 @@ footer{padding-right:4.5rem}
     return [...a].map(b => b.toString(16).padStart(2, '0')).join('');
   }
 
-  const replies = ['Dann sehen wir uns am 19. Dezember um zwölf.', 'Gut. Bring Proviant mit.', 'Notiert. Es gibt kein Zurück mehr.'];
+  const replies = ['Dann sehen wir uns am 18. Dezember um sieben.', 'Gut. Bring Proviant mit.', 'Notiert. Es gibt kein Zurück mehr.'];
   let n = 0;
   readyBtn.addEventListener('click', () => {
     if (!API) { reply.textContent = replies[n++ % replies.length]; shake(); return; }
